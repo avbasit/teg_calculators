@@ -6,7 +6,7 @@
  *   Real Estate  — "20260217 Pricing Computation - St. Kitts & Nevis (SKN) Real Estate.xlsx"
  * All cell references point at each workbook's "Dropdown and charges" sheet.
  */
-import type { LineItem, PaymentStage, Quote } from "./types";
+import type { InfoSection, LineItem, PaymentStage, Quote } from "./types";
 
 export type SknProgram = "SISC" | "PBO" | "RE";
 
@@ -335,6 +335,36 @@ const BENEFACTOR_NOTE =
 const VALIDITY_NOTE = "This quotation is valid for 30 days from the date of quotation.";
 
 /** Notes printed on each workbook's quotation. */
+/** Biometrics — paid directly to the embassy after receiving passports. Information only, never in the total. */
+export const SKN_BIOMETRICS = { main: 2500, over16: 2000, under16: 1300 } as const;
+
+const UNDER_16: MemberKey[] = ["child0_10", "child11_15"];
+
+/** Biometrics estimate for a family: spouse, children 16+ and parents count as dependants over 16. */
+export function sknBiometrics(f: Family): { under16: number; over16: number; total: number } {
+  const under16 = UNDER_16.reduce((n, k) => n + f[k], 0);
+  const over16 = familySize(f) - f.main - under16;
+  const B = SKN_BIOMETRICS;
+  return { under16, over16, total: B.main * f.main + B.over16 * over16 + B.under16 * under16 };
+}
+
+const usd0 = (n: number) => `$${n.toLocaleString("en-US")}`;
+
+export function sknBiometricsInfo(f: Family): InfoSection {
+  const b = sknBiometrics(f);
+  const B = SKN_BIOMETRICS;
+  return {
+    title: "Biometrics (information only)",
+    note: "To be paid to the embassy directly after receiving passports. For information only — not included in the total.",
+    rows: [
+      { label: "Main Applicant", value: usd0(B.main) },
+      { label: "Dependent over 16", value: `${usd0(B.over16)} each${b.over16 ? ` · ${b.over16} × = ${usd0(B.over16 * b.over16)}` : ""}` },
+      { label: "Dependent under 16", value: `${usd0(B.under16)} each${b.under16 ? ` · ${b.under16} × = ${usd0(B.under16 * b.under16)}` : ""}` },
+      { label: "Estimated biometrics for this family", value: usd0(b.total) },
+    ],
+  };
+}
+
 export function sknNotes(program: SknProgram): string[] {
   if (program === "RE") {
     return [...COMMON_NOTES, BENEFACTOR_NOTE, "Resale of Real Estate Investment is allowed after 7 years.", VALIDITY_NOTE];

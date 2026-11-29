@@ -6,6 +6,7 @@ import {
   DEFAULT_SKN_INPUT,
   familySize,
   SKN_MEMBERS,
+  sknBiometricsInfo,
   sknNotes,
   SKN_PROGRAMS,
   type SknInput,
@@ -21,6 +22,7 @@ export function SknCalculator() {
   const size = familySize(input.family);
   const program = SKN_PROGRAMS[input.program];
   const set = <K extends keyof SknInput>(k: K, v: SknInput[K]) => setInput((s) => ({ ...s, [k]: v }));
+  const biometrics = sknBiometricsInfo(input.family);
 
   const family = SKN_MEMBERS.filter((m) => input.family[m.key] > 0).map((m) => ({
     label: m.label,
@@ -38,6 +40,7 @@ export function SknCalculator() {
       caption={`${program.short} · ${size} ${size === 1 ? "person" : "persons"}`}
       footnote={`Figures follow the TEG SKN ${program.workbook}. Amounts in USD, exclusive of VAT.`}
       notes={sknNotes(input.program)}
+      info={biometrics}
       documentTitle="Payment Schedule — St. Kitts & Nevis (SKN)"
       planLabel={program.label}
       family={family}
@@ -112,6 +115,21 @@ export function SknCalculator() {
           </div>
           <Switch label="Includes benefactor" checked={input.includesBenefactor} onChange={(v) => set("includesBenefactor", v)} />
         </div>
+      </StepCard>
+
+      <StepCard step={5} title={biometrics.title}>
+        <dl className="space-y-3">
+          {biometrics.rows.map((r, i) => (
+            <div
+              key={r.label}
+              className={`flex flex-wrap items-center justify-between gap-x-4 gap-y-1 pb-2 text-sm ${i === biometrics.rows.length - 1 ? "pt-1" : "border-b border-line/70"}`}
+            >
+              <dt className={i === biometrics.rows.length - 1 ? "font-semibold text-ink" : "text-muted"}>{r.label}</dt>
+              <dd className="font-semibold text-ink tabular">{r.value}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className="mt-4 text-xs text-muted">{biometrics.note}</p>
       </StepCard>
     </CalculatorPage>
   );

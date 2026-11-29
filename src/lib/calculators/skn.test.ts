@@ -4,6 +4,8 @@ import {
   computeSknQuote,
   DEFAULT_SKN_INPUT,
   EMPTY_FAMILY,
+  sknBiometrics,
+  sknBiometricsInfo,
   type Family,
   type SknProgram,
 } from "./skn";
@@ -130,5 +132,19 @@ describe("St. Kitts & Nevis calculator", () => {
     });
     expect(q.stages[0].subtotal - base.stages[0].subtotal).toBe(10000 + 300 + 250 + 5000);
     expect(q.stages[1].subtotal - base.stages[1].subtotal).toBe(7000);
+  });
+});
+
+describe("SKN biometrics (information only)", () => {
+  it("prices main applicant $2,500, dependants over 16 $2,000 and under 16 $1,300", () => {
+    const f = { ...EMPTY_FAMILY, spouse: 1, child0_10: 1, child11_15: 1, child16_17: 1, child18_30: 1, parent55: 1 };
+    expect(sknBiometrics(f)).toEqual({ under16: 2, over16: 4, total: 2500 + 4 * 2000 + 2 * 1300 });
+    expect(sknBiometricsInfo(f).rows.at(-1)?.value).toBe("$13,100");
+  });
+
+  it("is never part of the quote total", () => {
+    const f = { ...EMPTY_FAMILY, spouse: 1, child0_10: 2 };
+    const q = computeSknQuote({ ...DEFAULT_SKN_INPUT, family: f });
+    expect(q.stages.flatMap((s) => s.lines).some((l) => /biometric/i.test(l.label))).toBe(false);
   });
 });
