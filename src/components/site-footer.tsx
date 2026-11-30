@@ -15,9 +15,13 @@ export function SiteFooter() {
         <div className="space-y-3 text-sm">
           <h3 className="font-display text-xs font-medium uppercase tracking-[0.18em] text-white">Offices</h3>
           {TEG.offices.map((o) => (
-            <p key={o} className="flex gap-2.5">
+            <p key={o.label} className="flex gap-2.5">
               <MapPin className="mt-0.5 size-4 shrink-0 text-royal" />
-              {o}
+              <span>
+                <span className="font-semibold text-white">{o.label}</span>
+                <br />
+                {o.address}
+              </span>
             </p>
           ))}
         </div>

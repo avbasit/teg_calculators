@@ -148,7 +148,9 @@ export function QuoteDocument({
       <footer className="mt-8 grid grid-cols-2 gap-4 border-t border-line pt-3 text-muted">
         <div>
           {TEG.offices.map((o) => (
-            <p key={o}>{o}</p>
+            <p key={o.label}>
+              <span className="font-semibold text-ink">{o.label}:</span> {o.address}
+            </p>
           ))}
         </div>
         <div className="text-right">
