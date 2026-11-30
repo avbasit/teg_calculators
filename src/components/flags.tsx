@@ -168,6 +168,23 @@ export function MaltaFlag({ className }: { className?: string }) {
   );
 }
 
+/** Flag of the United States (simplified canton without stars). */
+export function UsaFlag({ className }: { className?: string }) {
+  const stripe = 500 / 13;
+  return (
+    <svg viewBox="0 0 750 500" className={className} role="img" aria-label="Flag of the United States">
+      <rect width="750" height="500" fill="#fff" />
+      {[0, 2, 4, 6, 8, 10, 12].map((i) => (
+        <rect key={i} y={i * stripe} width="750" height={stripe} fill="#B22234" />
+      ))}
+      <rect width="300" height={stripe * 7} fill="#3C3B6E" />
+      {Array.from({ length: 20 }, (_, k) => (
+        <circle key={k} cx={30 + (k % 5) * 60} cy={27 + Math.floor(k / 5) * 60} r="9" fill="#fff" />
+      ))}
+    </svg>
+  );
+}
+
 /** Placeholder tile for countries without a flag asset yet. */
 export function CountryMonogram({ code, className }: { code: string; className?: string }) {
   return (

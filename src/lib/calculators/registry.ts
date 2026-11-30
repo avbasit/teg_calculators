@@ -350,8 +350,8 @@ export const CALCULATORS: CalculatorMeta[] = [
     programme: "EB-5 Immigrant Investor Program",
     shortName: "US",
     region: "Americas",
-    tags: ["From USD 800,000"],
-    status: "soon",
+    tags: ["TEA / Rural", "Non-TEA"],
+    status: "live",
     blurb: "Green card route; most successful applicants receive residence within 18–24 months.",
   },
   {

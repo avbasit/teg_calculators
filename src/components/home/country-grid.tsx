@@ -17,6 +17,7 @@ import {
   StpFlag,
   TurkiyeFlag,
   UkFlag,
+  UsaFlag,
   VanuatuFlag,
 } from "@/components/flags";
 
@@ -32,6 +33,7 @@ const FLAGS: Record<string, React.ComponentType<{ className?: string }>> = {
   turkiye: TurkiyeFlag,
   "united-kingdom": UkFlag,
   malta: MaltaFlag,
+  "usa-eb-5": UsaFlag,
 };
 
 const ALL = "All";
