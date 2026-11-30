@@ -162,6 +162,7 @@ export const US_NOTES = [
   "Adjustment of Status fees apply only when filing from inside the US; they do not apply when filing through the embassy.",
   "Form I-829 ($5,000, via lawyer) is filed after 2 years to remove the EB-5 conditions on the green card. Shown for information only; not included in the total.",
   "Children under 21 allowed.",
+  "Final amounts may vary depending on project, lawyer and updates from USCIS.",
   "The client is responsible for the exchange rate difference.",
   "All amounts mentioned are exclusive of VAT.",
   "This quotation is valid for 30 days from the date of quotation.",
