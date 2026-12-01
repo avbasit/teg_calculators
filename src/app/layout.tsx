@@ -11,7 +11,7 @@ const roboto = Roboto({ variable: "--font-roboto", subsets: ["latin"], weight: [
 export const metadata: Metadata = {
   title: { default: "TEG Pricing Calculators", template: "%s · TEG Pricing" },
   description: "Citizenship by investment pricing calculators for TEG Consultancy.",
-  icons: { icon: "/brand/teg-compass.png" },
+  // Favicons come from the file conventions in this folder: favicon.ico, icon.png, apple-icon.png (TEG compass).
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
