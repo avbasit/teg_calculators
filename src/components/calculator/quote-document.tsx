@@ -3,6 +3,10 @@ import { stageLetter, type InfoSection, type Quote } from "@/lib/calculators/typ
 import { TEG } from "@/lib/brand";
 import { money, num } from "@/lib/format";
 
+/** Column widths for the stage tables: item, detail, fee, ×, total (, timeline). */
+const COLS = ["34%", "22%", "16%", "6%", "22%"];
+const COLS_WITH_TIMELINE = ["27%", "17%", "14%", "5%", "15%", "22%"];
+
 /**
  * Client-facing quotation. Hidden on screen; this is what prints / saves to PDF.
  */
@@ -63,7 +67,13 @@ export function QuoteDocument({
       </section>
 
       {quote.stages.map((s, i) => (
-        <table key={s.id} className="mt-5 w-full border-collapse break-inside-avoid">
+        // Fixed column widths, shared by every stage, so Fee / × / Total / Timeline line up down the page.
+        <table key={s.id} className="mt-5 w-full table-fixed border-collapse break-inside-avoid">
+          <colgroup>
+            {(hasTimeline ? COLS_WITH_TIMELINE : COLS).map((w, c) => (
+              <col key={c} style={{ width: w }} />
+            ))}
+          </colgroup>
           <thead>
             <tr className="bg-brand text-left text-white">
               <th className="px-2 py-1.5 font-bold uppercase" colSpan={2}>
@@ -80,9 +90,9 @@ export function QuoteDocument({
               <tr key={l.id} className="border-b border-line">
                 <td className="px-2 py-1.5 font-semibold">{l.label}</td>
                 <td className="px-2 py-1.5 text-muted">{l.detail}</td>
-                <td className="px-2 py-1.5 text-right tabular">{fmt(l.unit)}</td>
+                <td className="whitespace-nowrap px-2 py-1.5 text-right tabular">{fmt(l.unit)}</td>
                 <td className="px-2 py-1.5 text-center tabular">{num(l.qty)}</td>
-                <td className="px-2 py-1.5 text-right tabular">{fmt(l.total)}</td>
+                <td className="whitespace-nowrap px-2 py-1.5 text-right tabular">{fmt(l.total)}</td>
                 {hasTimeline && <td className="px-2 py-1.5 text-muted">{l.timeline}</td>}
               </tr>
             ))}
@@ -90,7 +100,7 @@ export function QuoteDocument({
               <td className="px-2 py-1.5 uppercase" colSpan={4}>
                 {s.subtotalLabel} ({letters[i]})
               </td>
-              <td className="px-2 py-1.5 text-right tabular">{fmt(s.subtotal)}</td>
+              <td className="whitespace-nowrap px-2 py-1.5 text-right tabular">{fmt(s.subtotal)}</td>
               {hasTimeline && <td />}
             </tr>
           </tbody>
