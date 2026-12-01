@@ -7,6 +7,7 @@ import { ArrowUpRight, Ban, Clock, PauseCircle } from "lucide-react";
 import type { CalculatorMeta, CalculatorStatus } from "@/lib/calculators/types";
 import {
   AntiguaFlag,
+  AustraliaFlag,
   CountryMonogram,
   GreeceFlag,
   LatviaFlag,
@@ -34,6 +35,7 @@ const FLAGS: Record<string, React.ComponentType<{ className?: string }>> = {
   "united-kingdom": UkFlag,
   malta: MaltaFlag,
   "usa-eb-5": UsaFlag,
+  australia: AustraliaFlag,
 };
 
 const ALL = "All";

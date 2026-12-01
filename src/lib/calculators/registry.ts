@@ -109,9 +109,9 @@ export const CALCULATORS: CalculatorMeta[] = [
     country: "Australia",
     shortName: "AU",
     region: "Asia-Pacific",
-    tags: ["From AUD 2.5M"],
-    status: "soon",
-    blurb: "For global business innovators seeking a high standard of living.",
+    tags: ["Points: 189 / 190 / 491"],
+    status: "live",
+    blurb: "Skilled points calculator for subclasses 189, 190 and 491. Costing to follow.",
   },
   {
     slug: "austria",

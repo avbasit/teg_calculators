@@ -155,6 +155,41 @@ export function UkFlag({ className }: { className?: string }) {
   );
 }
 
+/** Points of an n-pointed star centred on (cx, cy). */
+function polyStar(cx: number, cy: number, outer: number, inner: number, n: number) {
+  return Array.from({ length: n * 2 }, (_, i) => {
+    const r = i % 2 ? inner : outer;
+    const a = (Math.PI * i) / n - Math.PI / 2;
+    return `${(cx + r * Math.cos(a)).toFixed(2)},${(cy + r * Math.sin(a)).toFixed(2)}`;
+  }).join(" ");
+}
+
+/** Flag of Australia — Union Jack canton, Commonwealth Star and the Southern Cross. */
+export function AustraliaFlag({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 120 60" className={className} role="img" aria-label="Flag of Australia">
+      <rect width="120" height="60" fill="#012169" />
+      <clipPath id="au-flag-canton">
+        <rect width="60" height="30" />
+      </clipPath>
+      <g clipPath="url(#au-flag-canton)">
+        <path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" strokeWidth="6" />
+        <path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" strokeWidth="2" />
+        <path d="M30,0 V30 M0,15 H60" stroke="#fff" strokeWidth="10" />
+        <path d="M30,0 V30 M0,15 H60" stroke="#C8102E" strokeWidth="6" />
+      </g>
+      <g fill="#fff">
+        <polygon points={polyStar(30, 45, 9, 4.2, 7)} />
+        <polygon points={polyStar(90, 50, 3.4, 1.5, 7)} />
+        <polygon points={polyStar(90, 10, 3.4, 1.5, 7)} />
+        <polygon points={polyStar(77.5, 26, 3.4, 1.5, 7)} />
+        <polygon points={polyStar(101.5, 23, 3.4, 1.5, 7)} />
+        <polygon points={polyStar(96, 34, 2, 0.9, 5)} />
+      </g>
+    </svg>
+  );
+}
+
 /** Flag of Malta (simplified George Cross) — white and red halves, grey cross edged in red in the canton. */
 export function MaltaFlag({ className }: { className?: string }) {
   return (
