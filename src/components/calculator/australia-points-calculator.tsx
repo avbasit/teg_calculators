@@ -11,9 +11,6 @@ import {
   AU_FAQ,
   AU_HELP,
   AU_LINKS,
-  AU_LIST_BADGES,
-  AU_LIST_NAME,
-  AU_OCCUPATIONS,
   AU_POINTS_TABLE,
   AU_PROGRAM_STATUS,
   AU_SALARIES,
@@ -22,7 +19,9 @@ import {
   computeAuPoints,
   DEFAULT_AU_INPUT,
   encodeAuInput,
+  auListLabel,
   findAuOccupation,
+  searchAuOccupations,
   type AuInput,
   type AuOption,
   type AuProgramStatus,
@@ -161,14 +160,14 @@ function Warning({ children }: { children: React.ReactNode }) {
 
 /* ---------- Occupation search ---------- */
 
-function OccupationPicker({ value, onChange }: { value: string; onChange: (code: string) => void }) {
+/** Short eligibility tag for the search list, e.g. "189 · 190 · 491 · 491F" or "Not eligible". */
+const visaTag = (visas: string[]) => (visas.length ? visas.join(" · ") : "Not eligible");
+
+function OccupationPicker({ value, onChange }: { value: string; onChange: (id: string) => void }) {
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
   const selected = findAuOccupation(value);
-  const matches = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return AU_OCCUPATIONS.filter((o) => !q || o.code.includes(q) || o.title.toLowerCase().includes(q)).slice(0, 8);
-  }, [query]);
+  const matches = useMemo(() => searchAuOccupations(query), [query]);
 
   if (selected) {
     return (
@@ -177,9 +176,10 @@ function OccupationPicker({ value, onChange }: { value: string; onChange: (code:
           <span className="font-mono text-xs font-semibold text-royal">{selected.code}</span>{" "}
           <span className="font-semibold text-ink">{selected.title}</span>
           <span className="block text-xs text-muted">
-            {AU_LIST_NAME[selected.list]}
+            {auListLabel(selected, true)}
             {selected.authority && ` · assessed by ${selected.authority}`}
           </span>
+          {selected.note && <span className="mt-0.5 block text-xs text-amber-700">{selected.note}</span>}
         </span>
         <button type="button" onClick={() => onChange("")} aria-label="Change occupation" className="rounded-full p-1.5 text-muted hover:bg-white hover:text-ink">
           <X className="size-4" />
@@ -203,21 +203,21 @@ function OccupationPicker({ value, onChange }: { value: string; onChange: (code:
           }}
           onFocus={() => setOpen(true)}
           onBlur={() => setTimeout(() => setOpen(false), 120)}
-          placeholder="Search by title or ANZSCO code, e.g. 261313"
+          placeholder="Search 700+ occupations by title or ANZSCO code, e.g. 261313"
           className="h-full w-full bg-transparent px-3 text-sm font-semibold text-ink outline-none placeholder:font-normal placeholder:text-muted/60"
         />
       </span>
       {open && (
         <ul id="au-occupations" role="listbox" className="absolute inset-x-0 top-12 z-20 max-h-72 overflow-auto rounded-xl bg-white py-1 shadow-lift ring-1 ring-line">
           {matches.map((o) => (
-            <li key={o.code}>
+            <li key={o.id}>
               <button
                 type="button"
                 role="option"
                 aria-selected={false}
                 onMouseDown={(e) => e.preventDefault()}
                 onClick={() => {
-                  onChange(o.code);
+                  onChange(o.id);
                   setQuery("");
                   setOpen(false);
                 }}
@@ -226,7 +226,7 @@ function OccupationPicker({ value, onChange }: { value: string; onChange: (code:
                 <span>
                   <span className="font-mono text-xs text-muted">{o.code}</span> <span className="font-semibold text-ink">{o.title}</span>
                 </span>
-                <span className="text-[11px] font-semibold text-muted">{o.list === "none" ? "Not listed" : o.list}</span>
+                <span className={`shrink-0 text-[11px] font-semibold ${o.visas.length ? "text-royal" : "text-muted"}`}>{visaTag(o.visas.map((v) => AU_BADGE_LABEL[v]))}</span>
               </button>
             </li>
           ))}
@@ -294,7 +294,7 @@ function ProgramStatus() {
 
 function ResultCard({ input, result, date, onReset }: { input: AuInput; result: AuResult; date: string; onReset: () => void }) {
   const occupation = findAuOccupation(input.occupation);
-  const badges = occupation ? AU_LIST_BADGES[occupation.list] : [];
+  const badges = occupation?.visas ?? [];
   const location = input.location ? [input.location.toUpperCase(), input.location === "onshore" ? input.state : ""].filter(Boolean).join(" • ") : "";
 
   return (
@@ -350,7 +350,7 @@ function ResultCard({ input, result, date, onReset }: { input: AuInput; result: 
                   </span>
                 ))
               ) : (
-                <span className="rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-white/80">This occupation is not on a points-tested list</span>
+                <span className="rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-white/80">Not eligible for subclass 189, 190 or 491</span>
               )
             ) : (
               <span className="rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-white/70">Select an occupation to see which visas it can use</span>

@@ -1,11 +1,10 @@
 import {
   AU_BADGE_LABEL,
   AU_DISCLAIMER,
-  AU_LIST_BADGES,
-  AU_LIST_NAME,
   AU_POINTS_TABLE,
   AU_STATES,
   AU_VISAS,
+  auListLabel,
   findAuOccupation,
   type AuFactorKey,
   type AuInput,
@@ -68,7 +67,7 @@ export function AustraliaPointsDocument({
 }) {
   const sel = selections(input);
   const occupation = findAuOccupation(input.occupation);
-  const badges = occupation ? AU_LIST_BADGES[occupation.list] : [];
+  const badges = occupation?.visas ?? [];
   const onshore = input.location === "onshore";
   const state = AU_STATES.find((s) => s.id === input.state);
 
@@ -112,11 +111,11 @@ export function AustraliaPointsDocument({
                 {occupation.code} {occupation.title}
               </p>
               <p className="text-muted">
-                {AU_LIST_NAME[occupation.list]}
+                {auListLabel(occupation, true)}
                 {occupation.authority && ` · assessed by ${occupation.authority}`}
               </p>
               <p className="text-muted">
-                Visa options: {badges.length ? badges.map((b) => AU_BADGE_LABEL[b]).join(", ") : "none — not on a points-tested list"}
+                Visa options: {badges.length ? badges.map((b) => AU_BADGE_LABEL[b]).join(", ") : "not eligible for subclass 189, 190 or 491"}
               </p>
             </>
           ) : (

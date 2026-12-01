@@ -1,5 +1,15 @@
 import { describe, expect, it } from "vitest";
-import { auBadges, computeAuPoints, decodeAuInput, DEFAULT_AU_INPUT, encodeAuInput, type AuInput } from "./australia-points";
+import {
+  AU_OCCUPATIONS,
+  auBadges,
+  computeAuPoints,
+  decodeAuInput,
+  DEFAULT_AU_INPUT,
+  encodeAuInput,
+  findAuOccupation,
+  searchAuOccupations,
+  type AuInput,
+} from "./australia-points";
 
 const profile = (p: Partial<AuInput>) => computeAuPoints({ ...DEFAULT_AU_INPUT, ...p });
 const totals = (r: ReturnType<typeof computeAuPoints>) => [r.totals["189"], r.totals["190"], r.totals["491"]];
@@ -77,6 +87,28 @@ describe("Australia skilled points rules", () => {
     expect(auBadges("261313")).toEqual(["189", "190", "491", "491F"]);
     expect(auBadges("141111")).toEqual(["190", "491"]);
     expect(auBadges("211111")).toEqual([]);
+    expect(auBadges("351311")).toEqual(["189", "190", "491", "491F"]);
+    expect(auBadges("221111")).toEqual(["189", "190", "491", "491F"]);
+  });
+
+  it("loads the full Home Affairs occupation database", () => {
+    expect(AU_OCCUPATIONS).toHaveLength(714);
+    const count = (v: string) => AU_OCCUPATIONS.filter((o) => o.visas.includes(v as never)).length;
+    expect([count("189"), count("190"), count("491"), count("491F")]).toEqual([212, 427, 504, 212]);
+    expect(new Set(AU_OCCUPATIONS.map((o) => o.id)).size).toBe(714);
+    expect(findAuOccupation("261313")).toMatchObject({ title: "Software Engineer", lists: ["MLTSSL"], authority: "ACS" });
+  });
+
+  it("keeps a 2022-only occupation apart from the 2013 occupation with the same code", () => {
+    expect(findAuOccupation("421111")?.title).toBe("Child Care Worker (group leaders only)");
+    expect(findAuOccupation("421111-2022")).toMatchObject({ title: "Child Care Worker", code: "421111", visas: [] });
+  });
+
+  it("searches by code or title, best matches first", () => {
+    expect(searchAuOccupations("2613")[0].code.startsWith("2613")).toBe(true);
+    expect(searchAuOccupations("software").map((o) => o.title)).toContain("Software Engineer");
+    expect(searchAuOccupations("engineer").every((o) => o.title.toLowerCase().includes("engineer"))).toBe(true);
+    expect(searchAuOccupations("zzzz")).toEqual([]);
   });
 
   it("a shared link reopens the same answers", () => {

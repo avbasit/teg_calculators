@@ -261,42 +261,63 @@ export function computeAuPoints(input: AuInput): AuResult {
 
 /* ---------------- Occupations & visa badges ---------------- */
 
-export type AuOccupationList = "MLTSSL" | "STSOL" | "ROL" | "none";
-
-export interface AuOccupation {
-  code: string;
-  title: string;
-  list: AuOccupationList;
-  authority?: string;
-}
+export type AuOccupationList = "MLTSSL" | "STSOL" | "ROL";
 
 export type AuBadge = "189" | "190" | "491" | "491F";
 export const AU_BADGE_LABEL: Record<AuBadge, string> = { "189": "189", "190": "190", "491": "491", "491F": "491 Family" };
 
-/** Visa badges per skilled list (our reading of the benchmark — confirm against the legislative instrument). */
-export const AU_LIST_BADGES: Record<AuOccupationList, AuBadge[]> = {
-  MLTSSL: ["189", "190", "491", "491F"],
-  STSOL: ["190", "491"],
-  ROL: ["491"],
-  none: [],
-};
+export interface AuOccupation {
+  /** Usually the ANZSCO 2013 code; "<code>-2022" for new occupations that only have a 2022 code. */
+  id: string;
+  /** ANZSCO code shown to the user. */
+  code: string;
+  title: string;
+  /** Skilled lists the occupation is on (empty = none of them). */
+  lists: AuOccupationList[];
+  authority?: string;
+  /** Points-tested visas Home Affairs attaches to the occupation (491F = 491 family sponsored). */
+  visas: AuBadge[];
+  note?: string;
+}
 
 export const AU_LIST_NAME: Record<AuOccupationList, string> = {
   MLTSSL: "Medium and Long-term Strategic Skills List",
   STSOL: "Short-term Skilled Occupation List",
   ROL: "Regional Occupation List",
-  none: "Not on a points-tested list",
 };
+
+/** "MLTSSL · ROL", or a plain statement when the occupation is on none of the skilled lists. */
+export function auListLabel(o: AuOccupation, long = false): string {
+  if (!o.lists.length) return "Not on the MLTSSL, STSOL or ROL";
+  return o.lists.map((l) => (long ? AU_LIST_NAME[l] : l)).join(" · ");
+}
 
 export { AU_OCCUPATIONS };
 
-export function findAuOccupation(code: string): AuOccupation | undefined {
-  return AU_OCCUPATIONS.find((o) => o.code === code);
+const OCCUPATIONS_BY_ID = new Map(AU_OCCUPATIONS.map((o) => [o.id, o]));
+
+export function findAuOccupation(id: string): AuOccupation | undefined {
+  return OCCUPATIONS_BY_ID.get(id);
 }
 
-export function auBadges(code: string): AuBadge[] {
-  const o = findAuOccupation(code);
-  return o ? AU_LIST_BADGES[o.list] : [];
+export function auBadges(id: string): AuBadge[] {
+  return findAuOccupation(id)?.visas ?? [];
+}
+
+/** Occupations matching a title or ANZSCO code search; best matches (code or title start) first. */
+export function searchAuOccupations(query: string, limit = 40): AuOccupation[] {
+  const q = query.trim().toLowerCase();
+  if (!q) return AU_OCCUPATIONS.slice(0, limit);
+  const scored: [number, AuOccupation][] = [];
+  for (const o of AU_OCCUPATIONS) {
+    const t = o.title.toLowerCase();
+    const score = o.code.startsWith(q) ? 0 : t.startsWith(q) ? 1 : t.includes(` ${q}`) ? 2 : t.includes(q) ? 3 : -1;
+    if (score >= 0) scored.push([score, o]);
+  }
+  return scored
+    .sort((a, b) => a[0] - b[0])
+    .slice(0, limit)
+    .map(([, o]) => o);
 }
 
 /* ---------------- Program status (reference values) ---------------- */
@@ -482,7 +503,7 @@ export function decodeAuInput(params: Record<string, string | string[] | undefin
   };
 
   const occ = get("occupation");
-  if (occ && /^\d{6}$/.test(occ)) out.occupation = occ;
+  if (occ && findAuOccupation(occ)) out.occupation = occ;
   const loc = get("location");
   if (loc === "onshore" || loc === "offshore") out.location = loc;
   const st = get("state");
