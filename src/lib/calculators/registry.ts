@@ -109,9 +109,9 @@ export const CALCULATORS: CalculatorMeta[] = [
     country: "Australia",
     shortName: "AU",
     region: "Asia-Pacific",
-    tags: ["Points: 189 / 190 / 491"],
+    tags: ["Skilled 189 / 190 / 491", "Points calculator"],
     status: "live",
-    blurb: "Skilled points calculator for subclasses 189, 190 and 491. Costing to follow.",
+    blurb: "General Skilled Migration payment schedule and skilled points calculator for subclasses 189, 190 and 491.",
   },
   {
     slug: "austria",

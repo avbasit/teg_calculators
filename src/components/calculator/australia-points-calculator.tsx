@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
-import { AlertTriangle, Check, ChevronDown, ChevronRight, ExternalLink, Link2, MapPin, Printer, RotateCcw, Search, X } from "lucide-react";
+import { AlertTriangle, Check, ChevronDown, ChevronRight, ExternalLink, MapPin, Printer, RotateCcw, Search, X } from "lucide-react";
 import {
   AU_BADGE_LABEL,
   AU_DISCLAIMER,
@@ -32,7 +32,8 @@ import {
 import { num } from "@/lib/format";
 import { AustraliaFlag } from "@/components/flags";
 import { AnimatedNumber, Switch } from "./controls";
-import { StepCard } from "./shell";
+import { StepCard, useQuoteStamp } from "./shell";
+import { AustraliaPointsDocument } from "./australia-points-document";
 
 const T = AU_POINTS_TABLE;
 const Y = T.yesNo;
@@ -281,30 +282,14 @@ function ProgramStatus() {
 
 /* ---------- Result card ---------- */
 
-const noopSubscribe = () => () => {};
-let createdOn = "";
-const getCreatedOn = () => (createdOn ||= new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }));
-
-function ResultCard({ input, result, onReset }: { input: AuInput; result: AuResult; onReset: () => void }) {
-  const date = useSyncExternalStore(noopSubscribe, getCreatedOn, () => "");
-  const [copied, setCopied] = useState(false);
+function ResultCard({ input, result, date, onReset }: { input: AuInput; result: AuResult; date: string; onReset: () => void }) {
   const occupation = findAuOccupation(input.occupation);
   const badges = occupation ? AU_LIST_BADGES[occupation.list] : [];
   const location = input.location ? [input.location.toUpperCase(), input.location === "onshore" ? input.state : ""].filter(Boolean).join(" • ") : "";
 
-  async function share() {
-    try {
-      await navigator.clipboard.writeText(window.location.href);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
-    } catch {
-      /* clipboard unavailable */
-    }
-  }
-
   return (
     <section id="result" className="scroll-mt-36">
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-night via-brand-deep to-royal p-6 text-white shadow-lift [print-color-adjust:exact] sm:p-8">
+      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-night via-brand-deep to-royal p-6 text-white shadow-lift sm:p-8">
         <div className="absolute -right-16 -top-16 size-56 rounded-full bg-royal/50 blur-3xl" />
         <div className="relative">
           <div className="flex items-start justify-between gap-4">
@@ -394,20 +379,16 @@ function ResultCard({ input, result, onReset }: { input: AuInput; result: AuResu
         </div>
       </div>
 
-      <div className="mt-3 grid grid-cols-3 gap-2 print:hidden">
-        <button type="button" onClick={share} className="flex h-11 items-center justify-center gap-2 rounded-xl bg-brand-night text-sm font-bold text-white transition hover:bg-brand">
-          {copied ? <Check className="size-4 text-emerald-300" /> : <Link2 className="size-4" />}
-          {copied ? "Link copied" : "Share link"}
-        </button>
-        <button type="button" onClick={() => window.print()} className="flex h-11 items-center justify-center gap-2 rounded-xl bg-white text-sm font-bold text-ink ring-1 ring-line transition hover:ring-royal/40">
-          <Printer className="size-4" /> Print / PDF
+      <div className="mt-3 grid grid-cols-2 gap-2">
+        <button type="button" onClick={() => window.print()} className="flex h-11 items-center justify-center gap-2 rounded-xl bg-brand-night text-sm font-bold text-white transition hover:bg-brand">
+          <Printer className="size-4" /> Print / Save as PDF
         </button>
         <button type="button" onClick={onReset} className="flex h-11 items-center justify-center gap-2 rounded-xl bg-white text-sm font-bold text-ink ring-1 ring-line transition hover:ring-royal/40">
           <RotateCcw className="size-4" /> Reset
         </button>
       </div>
       {result.eligible && (
-        <p className="mt-3 px-1 text-xs leading-relaxed text-muted print:hidden">
+        <p className="mt-3 px-1 text-xs leading-relaxed text-muted">
           {T.passMark} points lets you lodge an EOI, but invitations for most occupations need more than {T.passMark}. Points are counted on the day you are invited.
         </p>
       )}
@@ -445,7 +426,7 @@ const TABLE_ROWS: { factor: string; options: { label: string; points: string }[]
 
 function Explainer() {
   return (
-    <section className="space-y-6 print:hidden">
+    <section className="space-y-6">
       <div className="rounded-2xl bg-white p-5 shadow-card ring-1 ring-line sm:p-6">
         <h2 className="text-lg font-bold text-ink">How the points test works</h2>
         <p className="mt-2 text-sm leading-relaxed text-muted">
@@ -517,18 +498,22 @@ function Explainer() {
 
 /* ---------- Page ---------- */
 
-export function AustraliaPointsCalculator({ initial = DEFAULT_AU_INPUT }: { initial?: AuInput }) {
+/** Skilled points test. `programme` is the Australia calculator switch (step 2). */
+export function AustraliaPointsCalculator({ initial = DEFAULT_AU_INPUT, programme }: { initial?: AuInput; programme: React.ReactNode }) {
   const [input, setInput] = useState<AuInput>(initial);
+  const [clientName, setClientName] = useState("");
+  const stamp = useQuoteStamp("AU-PTS");
   const result = useMemo(() => computeAuPoints(input), [input]);
   const set = <K extends keyof AuInput>(k: K, v: AuInput[K]) => setInput((s) => ({ ...s, [k]: v }));
   const score = (key: string) => result.factors.find((f) => f.key === key)?.points ?? 0;
   const onshore = input.location === "onshore";
   const specialistWarning = input.specialistStudy && (T.factors.qualification.find((o) => o.id === input.qualification)?.points ?? 0) < 15;
 
-  // Keep the answers in the URL so a shared link reopens the same profile.
+  // Keep the answers in the address bar so a copied link reopens the same profile; clear them on leaving the points calculator.
   useEffect(() => {
     const qs = encodeAuInput(input);
     window.history.replaceState(null, "", qs ? `?${qs}` : window.location.pathname);
+    return () => window.history.replaceState(null, "", window.location.pathname);
   }, [input]);
 
   const experienceNote = result.employment.capped
@@ -537,8 +522,9 @@ export function AustraliaPointsCalculator({ initial = DEFAULT_AU_INPUT }: { init
 
   return (
     <>
+      <div className="print:hidden">
       {/* Heading */}
-      <div className="relative overflow-hidden border-b border-line bg-white print:hidden">
+      <div className="relative overflow-hidden border-b border-line bg-white">
         <div className="absolute inset-y-0 right-0 w-1/2 bg-gradient-to-l from-royal-soft/70 to-transparent" />
         <div className="relative mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
           <nav className="flex items-center gap-1.5 text-xs font-semibold text-muted">
@@ -571,7 +557,7 @@ export function AustraliaPointsCalculator({ initial = DEFAULT_AU_INPUT }: { init
       <div className="mx-auto grid max-w-7xl gap-6 px-4 py-8 sm:px-6 lg:grid-cols-[minmax(0,1fr)_340px] lg:px-8">
         <div className="min-w-0 space-y-6">
           {/* Sticky score bar */}
-          <div className="sticky top-16 z-30 -mx-1 print:hidden">
+          <div className="sticky top-16 z-30 -mx-1">
             <div className="flex items-center justify-between gap-3 rounded-2xl bg-brand-night/95 px-4 py-3 text-white shadow-lift backdrop-blur">
               <div className="min-w-0">
                 <p className="text-sm">
@@ -592,9 +578,33 @@ export function AustraliaPointsCalculator({ initial = DEFAULT_AU_INPUT }: { init
             </div>
           </div>
 
-          <div className="space-y-6 print:hidden">
-            {/* 1 · Profile */}
-            <StepCard step={1} title="Your profile" aside={<span className="text-xs font-semibold text-muted">No points</span>}>
+          <div className="space-y-6">
+            <StepCard step={1} title="Client">
+              <div className="grid gap-4 sm:grid-cols-[1fr_auto]">
+                <label className="block">
+                  <span className="text-sm font-semibold text-ink">Client name</span>
+                  <input
+                    value={clientName}
+                    onChange={(e) => setClientName(e.target.value)}
+                    placeholder="e.g. Mr. Ahmed Khan"
+                    className="mt-2 h-11 w-full rounded-xl px-3.5 text-sm font-semibold text-ink ring-1 ring-line outline-none transition placeholder:font-normal placeholder:text-muted/60 focus:ring-2 focus:ring-royal/50"
+                  />
+                </label>
+                <div className="text-sm sm:text-right">
+                  <span className="font-semibold text-ink">Assessment</span>
+                  <p className="mt-2 font-mono text-xs leading-5 text-muted">
+                    {stamp.reference}
+                    <br />
+                    {stamp.date}
+                  </p>
+                </div>
+              </div>
+            </StepCard>
+
+            {programme}
+
+            {/* 3 · Profile */}
+            <StepCard step={3} title="Your profile" aside={<span className="text-xs font-semibold text-muted">No points</span>}>
               <p className="-mt-3 mb-5 text-xs text-muted">These answers set the visa badges and the result card. They do not change your points.</p>
               <div className="space-y-5">
                 <label className="block">
@@ -658,7 +668,7 @@ export function AustraliaPointsCalculator({ initial = DEFAULT_AU_INPUT }: { init
             </StepCard>
 
             {/* 2 · Points test */}
-            <StepCard step={2} title="Points test">
+            <StepCard step={4} title="Points test">
               <Factor title="Age" points={score("age")} help={AU_HELP.age} note="Age bands and experience can change while your EOI waits — points are counted on the day you are invited.">
                 <Options name="Age" options={T.factors.age} value={input.age} onChange={(v) => set("age", v)} />
                 {!result.eligible && <Warning>Not eligible for points-tested visas. Applicants must be under 45 when invited.</Warning>}
@@ -702,8 +712,8 @@ export function AustraliaPointsCalculator({ initial = DEFAULT_AU_INPUT }: { init
               </Factor>
             </StepCard>
 
-            {/* 3 · Partner */}
-            <StepCard step={3} title="Partner" aside={<Pts value={score("partner")} />}>
+            {/* 5 · Partner */}
+            <StepCard step={5} title="Partner" aside={<Pts value={score("partner")} />}>
               <Options name="Partner" options={T.factors.partner} value={input.partner} onChange={(v) => set("partner", v)} />
               <Help {...AU_HELP.partner} />
             </StepCard>
@@ -711,7 +721,7 @@ export function AustraliaPointsCalculator({ initial = DEFAULT_AU_INPUT }: { init
 
           <AnimatePresence>
             {result.warnings.length > 0 && (
-              <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="print:hidden">
+              <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
                 {result.warnings.map((w) => (
                   <Warning key={w}>{w}</Warning>
                 ))}
@@ -719,26 +729,33 @@ export function AustraliaPointsCalculator({ initial = DEFAULT_AU_INPUT }: { init
             )}
           </AnimatePresence>
 
-          <ResultCard input={input} result={result} onReset={() => setInput(DEFAULT_AU_INPUT)} />
+          <ResultCard
+            input={input}
+            result={result}
+            date={stamp.date}
+            onReset={() => {
+              setInput(DEFAULT_AU_INPUT);
+              setClientName("");
+            }}
+          />
 
           {/* Mobile: the sidebar drops below the result card */}
-          <div className="lg:hidden print:hidden">
+          <div className="lg:hidden">
             <ProgramStatus />
           </div>
 
           <Explainer />
         </div>
 
-        <aside className="hidden lg:block print:hidden">
-          <div className="sticky top-24 space-y-4">
+        <aside className="hidden lg:block">
+          <div className="sticky top-24">
             <ProgramStatus />
-            <div className="rounded-2xl border border-line bg-cream p-5 text-xs leading-relaxed text-muted">
-              <p className="font-bold text-ink">Costing</p>
-              <p className="mt-1">The TEG payment schedule for Australian skilled visas will be added in phase 2.</p>
-            </div>
           </div>
         </aside>
       </div>
+      </div>
+
+      <AustraliaPointsDocument input={input} result={result} clientName={clientName} reference={stamp.reference} date={stamp.date} />
     </>
   );
 }

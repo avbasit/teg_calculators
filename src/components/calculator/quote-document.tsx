@@ -34,14 +34,7 @@ export function QuoteDocument({
   const hasTimeline = quote.stages.some((s) => s.lines.some((l) => l.timeline));
   return (
     <article className="hidden text-[11px] leading-snug text-body print:block">
-      <header className="flex items-start justify-between border-b-4 border-brand pb-4">
-        <img src="/brand/teg-logo.webp" alt="TEG" className="h-16 w-auto" />
-        <div className="text-right">
-          <h1 className="text-lg font-bold text-brand">{title}</h1>
-          <p className="mt-1 text-muted">Ref: {reference}</p>
-          <p className="text-muted">Date: {date}</p>
-        </div>
-      </header>
+      <DocumentHeader title={title} reference={reference} date={date} />
 
       <section className="mt-5 grid grid-cols-2 gap-6">
         <div>
@@ -145,6 +138,28 @@ export function QuoteDocument({
         </ul>
       </section>
 
+      <DocumentFooter />
+    </article>
+  );
+}
+
+/** Logo, document title, reference and date — top of every printed document. */
+export function DocumentHeader({ title, reference, date }: { title: string; reference: string; date: string }) {
+  return (
+    <header className="flex items-start justify-between border-b-4 border-brand pb-4">
+      <img src="/brand/teg-logo.webp" alt="TEG" className="h-16 w-auto" />
+      <div className="text-right">
+        <h1 className="text-lg font-bold text-brand">{title}</h1>
+        <p className="mt-1 text-muted">Ref: {reference}</p>
+        <p className="text-muted">Date: {date}</p>
+      </div>
+    </header>
+  );
+}
+
+/** Office addresses and contact details — bottom of every printed document. */
+export function DocumentFooter() {
+  return (
       <footer className="mt-8 grid grid-cols-2 gap-4 border-t border-line pt-3 text-muted">
         <div>
           {TEG.offices.map((o) => (
@@ -160,6 +175,5 @@ export function QuoteDocument({
           </p>
         </div>
       </footer>
-    </article>
   );
 }

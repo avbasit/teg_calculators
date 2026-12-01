@@ -30,7 +30,8 @@ function getStamp(code: string) {
   return s;
 }
 
-function useQuoteStamp(code: string) {
+/** Date and reference for a printed document, created once per page in the browser. */
+export function useQuoteStamp(code: string) {
   return useSyncExternalStore(noopSubscribe, () => getStamp(code), () => SERVER_STAMP);
 }
 
@@ -465,15 +466,19 @@ export function ProgrammeCard<T extends string>({
   value,
   onChange,
   options,
+  step = 2,
+  title = "Programme",
 }: {
   id: string;
   value: T;
   onChange: (v: T) => void;
   options: ProgrammeOption<T>[];
+  step?: number;
+  title?: string;
 }) {
   const current = options.find((o) => o.value === value) ?? options[0];
   return (
-    <StepCard step={2} title="Programme">
+    <StepCard step={step} title={title}>
       {options.length > 1 ? (
         <Segmented<T> id={id} value={value} onChange={onChange} options={options.map(({ value, label, sub }) => ({ value, label, sub }))} />
       ) : (
