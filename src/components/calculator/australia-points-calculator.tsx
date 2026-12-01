@@ -34,6 +34,17 @@ import { AustraliaFlag } from "@/components/flags";
 import { AnimatedNumber, Switch } from "./controls";
 import { StepCard, useQuoteStamp } from "./shell";
 import { AustraliaPointsDocument } from "./australia-points-document";
+import { AustraliaCostPanel } from "./australia-cost-panel";
+import { QuoteDocument } from "./quote-document";
+import {
+  AU_COST_NOTES,
+  AU_MEMBERS,
+  AU_VISA_NAMES,
+  auGovernmentInfo,
+  computeAuCostQuote,
+  DEFAULT_AU_COST_INPUT,
+  type AuCostInput,
+} from "@/lib/calculators/australia-cost";
 
 const T = AU_POINTS_TABLE;
 const Y = T.yesNo;
@@ -498,23 +509,28 @@ function Explainer() {
 
 /* ---------- Page ---------- */
 
-/** Skilled points test. `programme` is the Australia calculator switch (step 2). */
-export function AustraliaPointsCalculator({ initial = DEFAULT_AU_INPUT, programme }: { initial?: AuInput; programme: React.ReactNode }) {
+/** Australia General Skilled Migration: points test in the main column, costing in the right-hand column. */
+export function AustraliaCalculator({ initial = DEFAULT_AU_INPUT }: { initial?: AuInput }) {
   const [input, setInput] = useState<AuInput>(initial);
   const [clientName, setClientName] = useState("");
-  const stamp = useQuoteStamp("AU-PTS");
+  const [cost, setCost] = useState<AuCostInput>(DEFAULT_AU_COST_INPUT);
+  const quote = useMemo(() => computeAuCostQuote(cost), [cost]);
+  const govInfo = useMemo(() => auGovernmentInfo(cost), [cost]);
+  const stamp = useQuoteStamp("AU");
   const result = useMemo(() => computeAuPoints(input), [input]);
   const set = <K extends keyof AuInput>(k: K, v: AuInput[K]) => setInput((s) => ({ ...s, [k]: v }));
   const score = (key: string) => result.factors.find((f) => f.key === key)?.points ?? 0;
   const onshore = input.location === "onshore";
   const specialistWarning = input.specialistStudy && (T.factors.qualification.find((o) => o.id === input.qualification)?.points ?? 0) < 15;
 
-  // Keep the answers in the address bar so a copied link reopens the same profile; clear them on leaving the points calculator.
+  // Keep the points answers in the address bar so a copied link reopens the same profile.
   useEffect(() => {
     const qs = encodeAuInput(input);
     window.history.replaceState(null, "", qs ? `?${qs}` : window.location.pathname);
-    return () => window.history.replaceState(null, "", window.location.pathname);
   }, [input]);
+
+  const costPanel = <AustraliaCostPanel input={cost} onChange={setCost} quote={quote} info={govInfo} />;
+  const visa = AU_VISA_NAMES[cost.visa];
 
   const experienceNote = result.employment.capped
     ? `Overseas and Australian experience add up to ${result.employment.raw}; only ${T.employmentCap} count (capped at ${T.employmentCap} combined).`
@@ -540,7 +556,7 @@ export function AustraliaPointsCalculator({ initial = DEFAULT_AU_INPUT, programm
             </motion.div>
             <div className="flex-1">
               <h1 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">Australia</h1>
-              <p className="text-sm text-muted">Skilled points calculator · Subclasses 189, 190 and 491</p>
+              <p className="text-sm text-muted">General Skilled Migration · Points & cost calculator · Subclasses 189, 190 and 491</p>
             </div>
             <a
               href={AU_LINKS.pointsTable}
@@ -601,10 +617,8 @@ export function AustraliaPointsCalculator({ initial = DEFAULT_AU_INPUT, programm
               </div>
             </StepCard>
 
-            {programme}
-
-            {/* 3 · Profile */}
-            <StepCard step={3} title="Your profile" aside={<span className="text-xs font-semibold text-muted">No points</span>}>
+            {/* 2 · Profile */}
+            <StepCard step={2} title="Your profile" aside={<span className="text-xs font-semibold text-muted">No points</span>}>
               <p className="-mt-3 mb-5 text-xs text-muted">These answers set the visa badges and the result card. They do not change your points.</p>
               <div className="space-y-5">
                 <label className="block">
@@ -667,8 +681,8 @@ export function AustraliaPointsCalculator({ initial = DEFAULT_AU_INPUT, programm
               </div>
             </StepCard>
 
-            {/* 2 · Points test */}
-            <StepCard step={4} title="Points test">
+            {/* 3 · Points test */}
+            <StepCard step={3} title="Points test">
               <Factor title="Age" points={score("age")} help={AU_HELP.age} note="Age bands and experience can change while your EOI waits — points are counted on the day you are invited.">
                 <Options name="Age" options={T.factors.age} value={input.age} onChange={(v) => set("age", v)} />
                 {!result.eligible && <Warning>Not eligible for points-tested visas. Applicants must be under 45 when invited.</Warning>}
@@ -712,8 +726,8 @@ export function AustraliaPointsCalculator({ initial = DEFAULT_AU_INPUT, programm
               </Factor>
             </StepCard>
 
-            {/* 5 · Partner */}
-            <StepCard step={5} title="Partner" aside={<Pts value={score("partner")} />}>
+            {/* 4 · Partner */}
+            <StepCard step={4} title="Partner" aside={<Pts value={score("partner")} />}>
               <Options name="Partner" options={T.factors.partner} value={input.partner} onChange={(v) => set("partner", v)} />
               <Help {...AU_HELP.partner} />
             </StepCard>
@@ -735,27 +749,43 @@ export function AustraliaPointsCalculator({ initial = DEFAULT_AU_INPUT, programm
             date={stamp.date}
             onReset={() => {
               setInput(DEFAULT_AU_INPUT);
+              setCost(DEFAULT_AU_COST_INPUT);
               setClientName("");
             }}
           />
 
           {/* Mobile: the sidebar drops below the result card */}
-          <div className="lg:hidden">
+          <div className="space-y-6 lg:hidden">
+            {costPanel}
             <ProgramStatus />
           </div>
 
           <Explainer />
         </div>
 
-        <aside className="hidden lg:block">
-          <div className="sticky top-24">
-            <ProgramStatus />
-          </div>
+        <aside className="hidden space-y-6 lg:block">
+          {costPanel}
+          <ProgramStatus />
         </aside>
       </div>
       </div>
 
-      <AustraliaPointsDocument input={input} result={result} clientName={clientName} reference={stamp.reference} date={stamp.date} />
+      {/* Print: points assessment, then the payment schedule on a new page */}
+      <AustraliaPointsDocument input={input} result={result} clientName={clientName} reference={`${stamp.reference}-P`} date={stamp.date} />
+      <div className="print:break-before-page">
+        <QuoteDocument
+          title="Payment Schedule — Australia General Skilled Migration"
+          programLabel={`General Skilled Migration — ${visa.short} (${visa.name})`}
+          clientName={clientName}
+          date={stamp.date}
+          reference={stamp.reference}
+          family={AU_MEMBERS.filter((m) => cost.family[m.key] > 0).map((m) => ({ label: m.label, count: cost.family[m.key] }))}
+          quote={quote}
+          notes={AU_COST_NOTES}
+          info={govInfo}
+          totalLabel="Total TEG professional fee"
+        />
+      </div>
     </>
   );
 }

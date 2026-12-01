@@ -1,14 +1,14 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { AustraliaCalculator } from "@/components/calculator/australia-calculator";
+import { AustraliaCalculator } from "@/components/calculator/australia-points-calculator";
 import { decodeAuInput } from "@/lib/calculators/australia-points";
 
 export const metadata: Metadata = {
   title: "Australia",
-  description: "Australia General Skilled Migration cost calculator and skilled points calculator for subclasses 189, 190 and 491.",
+  description: "Australia General Skilled Migration points and cost calculator for subclasses 189, 190 and 491.",
 };
 
-/** A link carrying points answers (?age=…&en=…) reopens the points calculator with them. */
+/** A link carrying points answers (?age=…&en=…) reopens the page with them. */
 async function WithLinkAnswers({ searchParams }: { searchParams: PageProps<"/calculators/australia">["searchParams"] }) {
   return <AustraliaCalculator initial={decodeAuInput(await searchParams)} />;
 }

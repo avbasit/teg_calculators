@@ -466,19 +466,15 @@ export function ProgrammeCard<T extends string>({
   value,
   onChange,
   options,
-  step = 2,
-  title = "Programme",
 }: {
   id: string;
   value: T;
   onChange: (v: T) => void;
   options: ProgrammeOption<T>[];
-  step?: number;
-  title?: string;
 }) {
   const current = options.find((o) => o.value === value) ?? options[0];
   return (
-    <StepCard step={step} title={title}>
+    <StepCard step={2} title="Programme">
       {options.length > 1 ? (
         <Segmented<T> id={id} value={value} onChange={onChange} options={options.map(({ value, label, sub }) => ({ value, label, sub }))} />
       ) : (
