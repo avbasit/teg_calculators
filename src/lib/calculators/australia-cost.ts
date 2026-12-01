@@ -10,7 +10,6 @@
  */
 import type { InfoSection, LineItem, PaymentStage, Quote } from "./types";
 import { money, num, type Currency } from "../format";
-import type { AuVisa } from "./australia-points";
 
 export type AuCurrency = Extract<Currency, "AUD" | "AED" | "PKR">;
 
@@ -67,18 +66,7 @@ export const AU_MEMBERS: { key: AuMemberKey; label: string; hint?: string; max: 
 
 export type AuFamily = Record<AuMemberKey, number>;
 
-export const AU_VISA_NAMES: Record<AuVisa, { short: string; name: string; description: string }> = {
-  "189": { short: "Subclass 189", name: "Skilled Independent", description: "Permanent visa, no nomination or sponsorship needed. Invitation is on points alone." },
-  "190": { short: "Subclass 190", name: "Skilled Nominated", description: "Permanent visa with a state or territory nomination (+5 points). A state nomination fee may apply." },
-  "491": {
-    short: "Subclass 491",
-    name: "Skilled Work Regional",
-    description: "Provisional 5-year regional visa with a state nomination or eligible family sponsorship (+15 points). A state nomination fee may apply.",
-  },
-};
-
 export interface AuCostInput {
-  visa: AuVisa;
   currency: AuCurrency;
   medicalCurrency: AuMedicalCurrency;
   family: AuFamily;
@@ -87,7 +75,6 @@ export interface AuCostInput {
 }
 
 export const DEFAULT_AU_COST_INPUT: AuCostInput = {
-  visa: "189",
   currency: "AUD",
   medicalCurrency: "AED",
   family: { main: 1, spouse: 0, child: 0 },
@@ -127,7 +114,7 @@ export function auImmigrationFee(f: AuFamily): number {
   return f.main * I.main + f.spouse * I.spouse + f.child * I.child;
 }
 
-/** Government fees for the chosen visa and family — information only, never in the total. */
+/** Government fees for the family — information only, never in the total. */
 export function auGovernmentInfo(input: AuCostInput): InfoSection {
   const G = AU_GOV_FEES;
   const I = G.immigration;
@@ -144,7 +131,7 @@ export function auGovernmentInfo(input: AuCostInput): InfoSection {
 
   const rows: InfoSection["rows"] = [
     { label: "Skills assessment fee (depending on the assessing body)", value: range(G.skillsAssessment, "AUD") },
-    ...(input.visa !== "189" ? [{ label: "State nomination fee (depending on the state)", value: range(G.stateNomination, "AUD") }] : []),
+    { label: "State nomination fee (190 and 491 only, depending on the state)", value: range(G.stateNomination, "AUD") },
     { label: "Immigration Department fee — Main Applicant", value: aud(I.main) },
     ...(f.spouse > 0 ? [{ label: "Immigration Department fee — Spouse / Partner", value: aud(I.spouse) }] : []),
     ...(f.child > 0 ? [{ label: "Immigration Department fee — Each Child", value: times(f.child, aud(I.child), aud(I.child * f.child)) }] : []),

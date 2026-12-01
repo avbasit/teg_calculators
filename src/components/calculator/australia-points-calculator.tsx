@@ -39,7 +39,6 @@ import { QuoteDocument } from "./quote-document";
 import {
   AU_COST_NOTES,
   AU_MEMBERS,
-  AU_VISA_NAMES,
   auGovernmentInfo,
   computeAuCostQuote,
   DEFAULT_AU_COST_INPUT,
@@ -530,7 +529,6 @@ export function AustraliaCalculator({ initial = DEFAULT_AU_INPUT }: { initial?: 
   }, [input]);
 
   const costPanel = <AustraliaCostPanel input={cost} onChange={setCost} quote={quote} info={govInfo} />;
-  const visa = AU_VISA_NAMES[cost.visa];
 
   const experienceNote = result.employment.capped
     ? `Overseas and Australian experience add up to ${result.employment.raw}; only ${T.employmentCap} count (capped at ${T.employmentCap} combined).`
@@ -775,7 +773,7 @@ export function AustraliaCalculator({ initial = DEFAULT_AU_INPUT }: { initial?: 
       <div className="print:break-before-page">
         <QuoteDocument
           title="Payment Schedule — Australia General Skilled Migration"
-          programLabel={`General Skilled Migration — ${visa.short} (${visa.name})`}
+          programLabel="General Skilled Migration — Subclass 189, 190 and 491"
           clientName={clientName}
           date={stamp.date}
           reference={stamp.reference}

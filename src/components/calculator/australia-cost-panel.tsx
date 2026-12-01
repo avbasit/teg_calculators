@@ -1,18 +1,16 @@
 "use client";
 
 import { motion } from "motion/react";
-import { RotateCcw } from "lucide-react";
+import { Printer, RotateCcw } from "lucide-react";
 import {
   AU_CURRENCIES,
   AU_MEDICAL_CURRENCIES,
-  AU_VISA_NAMES,
   DEFAULT_AU_COST_INPUT,
   type AuCostInput,
   type AuCurrency,
   type AuMedicalCurrency,
   type AuTegFees,
 } from "@/lib/calculators/australia-cost";
-import type { AuVisa } from "@/lib/calculators/australia-points";
 import type { InfoSection, Quote } from "@/lib/calculators/types";
 import { AnimatedNumber, InlineMoneyInput, Stepper } from "./controls";
 
@@ -74,14 +72,7 @@ export function AustraliaCostPanel({
       </div>
       <p className="mt-0.5 text-xs text-muted">General Skilled Migration · TEG professional fee</p>
 
-      <div className="mt-4 space-y-3">
-        <Pills<AuVisa>
-          id="au-cost-visa"
-          label="Visa subclass"
-          value={input.visa}
-          onChange={(v) => set("visa", v)}
-          options={(Object.keys(AU_VISA_NAMES) as AuVisa[]).map((k) => ({ value: k, label: k }))}
-        />
+      <div className="mt-4">
         <Pills<AuCurrency>
           id="au-cost-currency"
           label="Quote currency"
@@ -121,7 +112,9 @@ export function AustraliaCostPanel({
               <span className="text-muted">
                 <span className="font-bold text-ink">{String.fromCharCode(65 + i)}.</span> {f.label}
               </span>
-              <InlineMoneyInput currency={cur} label={`TEG fee — ${f.label}`} value={input.fees[cur][f.key]} onChange={(v) => setFee(f.key, v)} />
+              <span className="shrink-0">
+                <InlineMoneyInput currency={cur} label={`TEG fee — ${f.label}`} value={input.fees[cur][f.key]} onChange={(v) => setFee(f.key, v)} />
+              </span>
             </li>
           ))}
         </ul>
@@ -132,6 +125,14 @@ export function AustraliaCostPanel({
           </span>
         </div>
         <p className="mt-1.5 text-[11px] text-muted">Fixed whatever the family size. Edited amounts go back to the sheet on Reset or refresh.</p>
+        <motion.button
+          type="button"
+          whileTap={{ scale: 0.97 }}
+          onClick={() => window.print()}
+          className="mt-3 flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-royal text-sm font-bold text-white transition hover:bg-brand"
+        >
+          <Printer className="size-4" /> Print / Save as PDF
+        </motion.button>
       </div>
 
       <div className="mt-5 border-t border-line pt-4">

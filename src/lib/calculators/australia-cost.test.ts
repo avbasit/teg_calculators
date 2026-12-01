@@ -40,12 +40,10 @@ describe("Australia cost calculator (Australia - Costing.xlsx)", () => {
     expect(auImmigrationFee({ main: 1, spouse: 1, child: 2 })).toBe(4765 + 2385 + 2 * 1195);
   });
 
-  it("government fees are information only, with state nomination for 190 / 491", () => {
-    const labels = (visa: "189" | "190" | "491") => auGovernmentInfo(input({ visa })).rows.map((r) => r.label);
-    expect(labels("189").some((l) => l.startsWith("State nomination"))).toBe(false);
-    expect(labels("190").some((l) => l.startsWith("State nomination"))).toBe(true);
-    expect(labels("491").some((l) => l.startsWith("State nomination"))).toBe(true);
-    const ids = computeAuCostQuote(input({ visa: "190" })).stages.flatMap((s) => s.lines.map((l) => l.id));
+  it("government fees are information only; state nomination is listed for 190 / 491", () => {
+    const labels = auGovernmentInfo(input({})).rows.map((r) => r.label);
+    expect(labels).toContain("State nomination fee (190 and 491 only, depending on the state)");
+    const ids = computeAuCostQuote(input({})).stages.flatMap((s) => s.lines.map((l) => l.id));
     expect(ids).toEqual(["teg-signing", "teg-assessment", "teg-eoi", "teg-grant"]);
   });
 
@@ -59,7 +57,7 @@ describe("Australia cost calculator (Australia - Costing.xlsx)", () => {
 
   it("government fees stay in AUD whatever the quote currency", () => {
     for (const currency of ["AUD", "AED", "PKR"] as AuCurrency[]) {
-      const rows = auGovernmentInfo(input({ currency, visa: "190", family: { main: 1, spouse: 1, child: 2 } })).rows.filter((r) => !r.label.startsWith("Medical"));
+      const rows = auGovernmentInfo(input({ currency, family: { main: 1, spouse: 1, child: 2 } })).rows.filter((r) => !r.label.startsWith("Medical"));
       expect(rows.every((r) => r.value.startsWith("AUD "))).toBe(true);
     }
   });
