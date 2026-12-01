@@ -1,0 +1,947 @@
+{
+ "effective": "2026-11-03",
+ "dataYears": "2023-2025",
+ "source": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/check-score/high-wage.html",
+ "experiencePoints": {
+  "2x": 70,
+  "1.5x": 40,
+  "1.3x": 20
+ },
+ "jobOfferPoints": {
+  "2x": 100,
+  "1.5x": 70,
+  "1.3x": 50
+ },
+ "occupations": [
+  {
+   "noc": "00011",
+   "title": "Senior government managers and officials",
+   "level": "2x"
+  },
+  {
+   "noc": "00012",
+   "title": "Senior managers - financial, communications and other business services",
+   "level": "2x"
+  },
+  {
+   "noc": "00013",
+   "title": "Senior managers - health, education, social and community services and membership organizations",
+   "level": "2x"
+  },
+  {
+   "noc": "10010",
+   "title": "Financial managers",
+   "level": "2x"
+  },
+  {
+   "noc": "10011",
+   "title": "Human resources managers",
+   "level": "2x"
+  },
+  {
+   "noc": "10012",
+   "title": "Purchasing managers",
+   "level": "2x"
+  },
+  {
+   "noc": "10020",
+   "title": "Insurance, real estate and financial brokerage managers",
+   "level": "2x"
+  },
+  {
+   "noc": "10021",
+   "title": "Banking, credit and other investment managers",
+   "level": "2x"
+  },
+  {
+   "noc": "20010",
+   "title": "Engineering managers",
+   "level": "2x"
+  },
+  {
+   "noc": "20011",
+   "title": "Architecture and science managers",
+   "level": "2x"
+  },
+  {
+   "noc": "20012",
+   "title": "Computer and information systems managers",
+   "level": "2x"
+  },
+  {
+   "noc": "21330",
+   "title": "Mining engineers",
+   "level": "2x"
+  },
+  {
+   "noc": "21332",
+   "title": "Petroleum engineers",
+   "level": "2x"
+  },
+  {
+   "noc": "31100",
+   "title": "Specialists in clinical and laboratory medicine",
+   "level": "2x"
+  },
+  {
+   "noc": "31101",
+   "title": "Specialists in surgery",
+   "level": "2x"
+  },
+  {
+   "noc": "31102",
+   "title": "General practitioners and family physicians",
+   "level": "2x"
+  },
+  {
+   "noc": "31103",
+   "title": "Veterinarians",
+   "level": "2x"
+  },
+  {
+   "noc": "31302",
+   "title": "Nurse practitioners",
+   "level": "2x"
+  },
+  {
+   "noc": "31303",
+   "title": "Physician assistants, midwives and allied health professionals",
+   "level": "2x"
+  },
+  {
+   "noc": "40010",
+   "title": "Government managers - health and social policy development and program administration",
+   "level": "2x"
+  },
+  {
+   "noc": "40011",
+   "title": "Government managers - economic analysis, policy development and program administration",
+   "level": "2x"
+  },
+  {
+   "noc": "40012",
+   "title": "Government managers - education policy development and program administration",
+   "level": "2x"
+  },
+  {
+   "noc": "40019",
+   "title": "Other managers in public administration",
+   "level": "2x"
+  },
+  {
+   "noc": "40040",
+   "title": "Commissioned police officers and related occupations in public protection services",
+   "level": "2x"
+  },
+  {
+   "noc": "40041",
+   "title": "Fire chiefs and senior firefighting officers",
+   "level": "2x"
+  },
+  {
+   "noc": "41100",
+   "title": "Judges",
+   "level": "2x"
+  },
+  {
+   "noc": "41101",
+   "title": "Lawyers and Quebec notaries",
+   "level": "2x"
+  },
+  {
+   "noc": "41200",
+   "title": "University professors and lecturers",
+   "level": "2x"
+  },
+  {
+   "noc": "60010",
+   "title": "Corporate sales managers",
+   "level": "2x"
+  },
+  {
+   "noc": "80010",
+   "title": "Managers in natural resources production and fishing",
+   "level": "2x"
+  },
+  {
+   "noc": "90011",
+   "title": "Utilities managers",
+   "level": "2x"
+  },
+  {
+   "noc": "00014",
+   "title": "Senior managers - trade, broadcasting and other services",
+   "level": "1.5x"
+  },
+  {
+   "noc": "00015",
+   "title": "Senior managers - construction, transportation, production and utilities",
+   "level": "1.5x"
+  },
+  {
+   "noc": "10019",
+   "title": "Other administrative services managers",
+   "level": "1.5x"
+  },
+  {
+   "noc": "10022",
+   "title": "Advertising, marketing and public relations managers",
+   "level": "1.5x"
+  },
+  {
+   "noc": "10029",
+   "title": "Other business services managers",
+   "level": "1.5x"
+  },
+  {
+   "noc": "10030",
+   "title": "Telecommunication carriers managers",
+   "level": "1.5x"
+  },
+  {
+   "noc": "11103",
+   "title": "Securities agents, investment dealers and brokers",
+   "level": "1.5x"
+  },
+  {
+   "noc": "11201",
+   "title": "Professional occupations in business management consulting",
+   "level": "1.5x"
+  },
+  {
+   "noc": "21100",
+   "title": "Physicists and astronomers",
+   "level": "1.5x"
+  },
+  {
+   "noc": "21102",
+   "title": "Geoscientists and oceanographers",
+   "level": "1.5x"
+  },
+  {
+   "noc": "21103",
+   "title": "Meteorologists and climatologists",
+   "level": "1.5x"
+  },
+  {
+   "noc": "21109",
+   "title": "Other professional occupations in physical sciences",
+   "level": "1.5x"
+  },
+  {
+   "noc": "21111",
+   "title": "Forestry professionals",
+   "level": "1.5x"
+  },
+  {
+   "noc": "21120",
+   "title": "Public and environmental health and safety professionals",
+   "level": "1.5x"
+  },
+  {
+   "noc": "21202",
+   "title": "Urban and land use planners",
+   "level": "1.5x"
+  },
+  {
+   "noc": "21210",
+   "title": "Mathematicians, statisticians and actuaries",
+   "level": "1.5x"
+  },
+  {
+   "noc": "21211",
+   "title": "Data scientists",
+   "level": "1.5x"
+  },
+  {
+   "noc": "21220",
+   "title": "Cybersecurity specialists",
+   "level": "1.5x"
+  },
+  {
+   "noc": "21221",
+   "title": "Business systems specialists",
+   "level": "1.5x"
+  },
+  {
+   "noc": "21222",
+   "title": "Information systems specialists",
+   "level": "1.5x"
+  },
+  {
+   "noc": "21223",
+   "title": "Database analysts and data administrators",
+   "level": "1.5x"
+  },
+  {
+   "noc": "21230",
+   "title": "Computer systems developers and programmers",
+   "level": "1.5x"
+  },
+  {
+   "noc": "21231",
+   "title": "Software engineers and designers",
+   "level": "1.5x"
+  },
+  {
+   "noc": "21232",
+   "title": "Software developers and programmers",
+   "level": "1.5x"
+  },
+  {
+   "noc": "21300",
+   "title": "Civil engineers",
+   "level": "1.5x"
+  },
+  {
+   "noc": "21301",
+   "title": "Mechanical engineers",
+   "level": "1.5x"
+  },
+  {
+   "noc": "21310",
+   "title": "Electrical and electronics engineers",
+   "level": "1.5x"
+  },
+  {
+   "noc": "21311",
+   "title": "Computer engineers (except software engineers and designers)",
+   "level": "1.5x"
+  },
+  {
+   "noc": "21320",
+   "title": "Chemical engineers",
+   "level": "1.5x"
+  },
+  {
+   "noc": "21321",
+   "title": "Industrial and manufacturing engineers",
+   "level": "1.5x"
+  },
+  {
+   "noc": "21322",
+   "title": "Metallurgical and materials engineers",
+   "level": "1.5x"
+  },
+  {
+   "noc": "21331",
+   "title": "Geological engineers",
+   "level": "1.5x"
+  },
+  {
+   "noc": "21390",
+   "title": "Aerospace engineers",
+   "level": "1.5x"
+  },
+  {
+   "noc": "21399",
+   "title": "Other professional engineers",
+   "level": "1.5x"
+  },
+  {
+   "noc": "22231",
+   "title": "Engineering inspectors and regulatory officers",
+   "level": "1.5x"
+  },
+  {
+   "noc": "22312",
+   "title": "Industrial instrument technicians and mechanics",
+   "level": "1.5x"
+  },
+  {
+   "noc": "30010",
+   "title": "Managers in health care",
+   "level": "1.5x"
+  },
+  {
+   "noc": "31110",
+   "title": "Dentists",
+   "level": "1.5x"
+  },
+  {
+   "noc": "31112",
+   "title": "Audiologists and speech-language pathologists",
+   "level": "1.5x"
+  },
+  {
+   "noc": "31120",
+   "title": "Pharmacists",
+   "level": "1.5x"
+  },
+  {
+   "noc": "31200",
+   "title": "Psychologists",
+   "level": "1.5x"
+  },
+  {
+   "noc": "31202",
+   "title": "Physiotherapists",
+   "level": "1.5x"
+  },
+  {
+   "noc": "31203",
+   "title": "Occupational therapists",
+   "level": "1.5x"
+  },
+  {
+   "noc": "31300",
+   "title": "Nursing coordinators and supervisors",
+   "level": "1.5x"
+  },
+  {
+   "noc": "31301",
+   "title": "Registered nurses and registered psychiatric nurses",
+   "level": "1.5x"
+  },
+  {
+   "noc": "32111",
+   "title": "Dental hygienists and dental therapists",
+   "level": "1.5x"
+  },
+  {
+   "noc": "40020",
+   "title": "Administrators - post-secondary education and vocational training",
+   "level": "1.5x"
+  },
+  {
+   "noc": "40021",
+   "title": "School principals and administrators of elementary and secondary education",
+   "level": "1.5x"
+  },
+  {
+   "noc": "40030",
+   "title": "Managers in social, community and correctional services",
+   "level": "1.5x"
+  },
+  {
+   "noc": "40042",
+   "title": "Commissioned officers of the Canadian Armed Forces",
+   "level": "1.5x"
+  },
+  {
+   "noc": "41210",
+   "title": "College and other vocational instructors",
+   "level": "1.5x"
+  },
+  {
+   "noc": "41220",
+   "title": "Secondary school teachers",
+   "level": "1.5x"
+  },
+  {
+   "noc": "41221",
+   "title": "Elementary school and kindergarten teachers",
+   "level": "1.5x"
+  },
+  {
+   "noc": "41310",
+   "title": "Police investigators and other investigative occupations",
+   "level": "1.5x"
+  },
+  {
+   "noc": "41311",
+   "title": "Probation and parole officers",
+   "level": "1.5x"
+  },
+  {
+   "noc": "41320",
+   "title": "Educational counsellors",
+   "level": "1.5x"
+  },
+  {
+   "noc": "41401",
+   "title": "Economists and economic policy researchers and analysts",
+   "level": "1.5x"
+  },
+  {
+   "noc": "41402",
+   "title": "Business development officers and market researchers and analysts",
+   "level": "1.5x"
+  },
+  {
+   "noc": "41404",
+   "title": "Health policy researchers, consultants and program officers",
+   "level": "1.5x"
+  },
+  {
+   "noc": "41407",
+   "title": "Program officers unique to government",
+   "level": "1.5x"
+  },
+  {
+   "noc": "42100",
+   "title": "Police officers (except commissioned)",
+   "level": "1.5x"
+  },
+  {
+   "noc": "42101",
+   "title": "Firefighters",
+   "level": "1.5x"
+  },
+  {
+   "noc": "50010",
+   "title": "Library, archive, museum and art gallery managers",
+   "level": "1.5x"
+  },
+  {
+   "noc": "50011",
+   "title": "Managers - publishing, motion pictures, broadcasting and performing arts",
+   "level": "1.5x"
+  },
+  {
+   "noc": "51100",
+   "title": "Librarians",
+   "level": "1.5x"
+  },
+  {
+   "noc": "70010",
+   "title": "Construction managers",
+   "level": "1.5x"
+  },
+  {
+   "noc": "70012",
+   "title": "Facility operation and maintenance managers",
+   "level": "1.5x"
+  },
+  {
+   "noc": "70020",
+   "title": "Managers in transportation",
+   "level": "1.5x"
+  },
+  {
+   "noc": "70021",
+   "title": "Postal and courier services managers",
+   "level": "1.5x"
+  },
+  {
+   "noc": "72011",
+   "title": "Contractors and supervisors, electrical trades and telecommunications occupations",
+   "level": "1.5x"
+  },
+  {
+   "noc": "72012",
+   "title": "Contractors and supervisors, pipefitting trades",
+   "level": "1.5x"
+  },
+  {
+   "noc": "72023",
+   "title": "Supervisors, railway transport operations",
+   "level": "1.5x"
+  },
+  {
+   "noc": "72103",
+   "title": "Boilermakers",
+   "level": "1.5x"
+  },
+  {
+   "noc": "72202",
+   "title": "Power system electricians",
+   "level": "1.5x"
+  },
+  {
+   "noc": "72203",
+   "title": "Electrical power line and cable workers",
+   "level": "1.5x"
+  },
+  {
+   "noc": "72301",
+   "title": "Steamfitters, pipefitters and sprinkler system installers",
+   "level": "1.5x"
+  },
+  {
+   "noc": "72406",
+   "title": "Elevator constructors and mechanics",
+   "level": "1.5x"
+  },
+  {
+   "noc": "72600",
+   "title": "Air pilots, flight engineers and flying instructors",
+   "level": "1.5x"
+  },
+  {
+   "noc": "72601",
+   "title": "Air traffic controllers and related occupations",
+   "level": "1.5x"
+  },
+  {
+   "noc": "72604",
+   "title": "Railway traffic controllers and marine traffic regulators",
+   "level": "1.5x"
+  },
+  {
+   "noc": "73310",
+   "title": "Railway and yard locomotive engineers",
+   "level": "1.5x"
+  },
+  {
+   "noc": "82020",
+   "title": "Supervisors, mining and quarrying",
+   "level": "1.5x"
+  },
+  {
+   "noc": "82021",
+   "title": "Contractors and supervisors, oil and gas drilling and services",
+   "level": "1.5x"
+  },
+  {
+   "noc": "83101",
+   "title": "Oil and gas well drillers, servicers, testers and related workers",
+   "level": "1.5x"
+  },
+  {
+   "noc": "90010",
+   "title": "Manufacturing managers",
+   "level": "1.5x"
+  },
+  {
+   "noc": "92011",
+   "title": "Supervisors, petroleum, gas and chemical processing and utilities",
+   "level": "1.5x"
+  },
+  {
+   "noc": "92100",
+   "title": "Power engineers and power systems operators",
+   "level": "1.5x"
+  },
+  {
+   "noc": "93100",
+   "title": "Central control and process operators, mineral and metal processing",
+   "level": "1.5x"
+  },
+  {
+   "noc": "93101",
+   "title": "Central control and process operators, petroleum, gas and chemical processing",
+   "level": "1.5x"
+  },
+  {
+   "noc": "00010",
+   "title": "Legislators",
+   "level": "1.3x"
+  },
+  {
+   "noc": "11100",
+   "title": "Financial auditors and accountants",
+   "level": "1.3x"
+  },
+  {
+   "noc": "11101",
+   "title": "Financial and investment analysts",
+   "level": "1.3x"
+  },
+  {
+   "noc": "11102",
+   "title": "Financial advisors",
+   "level": "1.3x"
+  },
+  {
+   "noc": "11109",
+   "title": "Other financial officers",
+   "level": "1.3x"
+  },
+  {
+   "noc": "11200",
+   "title": "Human resources professionals",
+   "level": "1.3x"
+  },
+  {
+   "noc": "12201",
+   "title": "Insurance adjusters and claims examiners",
+   "level": "1.3x"
+  },
+  {
+   "noc": "12203",
+   "title": "Assessors, business valuators and appraisers",
+   "level": "1.3x"
+  },
+  {
+   "noc": "21101",
+   "title": "Chemists",
+   "level": "1.3x"
+  },
+  {
+   "noc": "21110",
+   "title": "Biologists and related scientists",
+   "level": "1.3x"
+  },
+  {
+   "noc": "21112",
+   "title": "Agricultural representatives, consultants and specialists",
+   "level": "1.3x"
+  },
+  {
+   "noc": "21200",
+   "title": "Architects",
+   "level": "1.3x"
+  },
+  {
+   "noc": "21201",
+   "title": "Landscape architects",
+   "level": "1.3x"
+  },
+  {
+   "noc": "21203",
+   "title": "Land surveyors",
+   "level": "1.3x"
+  },
+  {
+   "noc": "21234",
+   "title": "Web developers and programmers",
+   "level": "1.3x"
+  },
+  {
+   "noc": "22214",
+   "title": "Technical occupations in geomatics and meteorology",
+   "level": "1.3x"
+  },
+  {
+   "noc": "22232",
+   "title": "Occupational health and safety specialists",
+   "level": "1.3x"
+  },
+  {
+   "noc": "22233",
+   "title": "Construction inspectors",
+   "level": "1.3x"
+  },
+  {
+   "noc": "22310",
+   "title": "Electrical and electronics engineering technologists and technicians",
+   "level": "1.3x"
+  },
+  {
+   "noc": "22313",
+   "title": "Aircraft instrument, electrical and avionics mechanics, technicians and inspectors",
+   "level": "1.3x"
+  },
+  {
+   "noc": "31121",
+   "title": "Dietitians and nutritionists",
+   "level": "1.3x"
+  },
+  {
+   "noc": "32102",
+   "title": "Paramedical occupations",
+   "level": "1.3x"
+  },
+  {
+   "noc": "32103",
+   "title": "Respiratory therapists, clinical perfusionists and cardiopulmonary technologists",
+   "level": "1.3x"
+  },
+  {
+   "noc": "32120",
+   "title": "Medical laboratory technologists",
+   "level": "1.3x"
+  },
+  {
+   "noc": "32121",
+   "title": "Medical radiation technologists",
+   "level": "1.3x"
+  },
+  {
+   "noc": "32122",
+   "title": "Medical sonographers",
+   "level": "1.3x"
+  },
+  {
+   "noc": "41300",
+   "title": "Social workers",
+   "level": "1.3x"
+  },
+  {
+   "noc": "41400",
+   "title": "Natural and applied science policy researchers, consultants and program officers",
+   "level": "1.3x"
+  },
+  {
+   "noc": "41403",
+   "title": "Social policy researchers, consultants and program officers",
+   "level": "1.3x"
+  },
+  {
+   "noc": "41405",
+   "title": "Education policy researchers, consultants and program officers",
+   "level": "1.3x"
+  },
+  {
+   "noc": "41409",
+   "title": "Other professional occupations in social science",
+   "level": "1.3x"
+  },
+  {
+   "noc": "43201",
+   "title": "Correctional service officers",
+   "level": "1.3x"
+  },
+  {
+   "noc": "43203",
+   "title": "Border services, customs, and immigration officers",
+   "level": "1.3x"
+  },
+  {
+   "noc": "50012",
+   "title": "Recreation, sports and fitness program and service directors",
+   "level": "1.3x"
+  },
+  {
+   "noc": "51101",
+   "title": "Conservators and curators",
+   "level": "1.3x"
+  },
+  {
+   "noc": "51102",
+   "title": "Archivists",
+   "level": "1.3x"
+  },
+  {
+   "noc": "51111",
+   "title": "Authors and writers (except technical)",
+   "level": "1.3x"
+  },
+  {
+   "noc": "51112",
+   "title": "Technical writers",
+   "level": "1.3x"
+  },
+  {
+   "noc": "51120",
+   "title": "Producers, directors, choreographers and related occupations",
+   "level": "1.3x"
+  },
+  {
+   "noc": "52112",
+   "title": "Broadcast technicians",
+   "level": "1.3x"
+  },
+  {
+   "noc": "60020",
+   "title": "Retail and wholesale trade managers",
+   "level": "1.3x"
+  },
+  {
+   "noc": "60031",
+   "title": "Accommodation service managers",
+   "level": "1.3x"
+  },
+  {
+   "noc": "60040",
+   "title": "Managers in customer and personal services",
+   "level": "1.3x"
+  },
+  {
+   "noc": "72010",
+   "title": "Contractors and supervisors, machining, metal forming, shaping and erecting trades and related occupations",
+   "level": "1.3x"
+  },
+  {
+   "noc": "72013",
+   "title": "Contractors and supervisors, carpentry trades",
+   "level": "1.3x"
+  },
+  {
+   "noc": "72014",
+   "title": "Contractors and supervisors, other construction trades, installers, repairers and servicers",
+   "level": "1.3x"
+  },
+  {
+   "noc": "72020",
+   "title": "Contractors and supervisors, mechanic trades",
+   "level": "1.3x"
+  },
+  {
+   "noc": "72021",
+   "title": "Contractors and supervisors, heavy equipment operator crews",
+   "level": "1.3x"
+  },
+  {
+   "noc": "72102",
+   "title": "Sheet metal workers",
+   "level": "1.3x"
+  },
+  {
+   "noc": "72105",
+   "title": "Ironworkers",
+   "level": "1.3x"
+  },
+  {
+   "noc": "72201",
+   "title": "Industrial electricians",
+   "level": "1.3x"
+  },
+  {
+   "noc": "72302",
+   "title": "Gas fitters",
+   "level": "1.3x"
+  },
+  {
+   "noc": "72320",
+   "title": "Bricklayers",
+   "level": "1.3x"
+  },
+  {
+   "noc": "72321",
+   "title": "Insulators",
+   "level": "1.3x"
+  },
+  {
+   "noc": "72401",
+   "title": "Heavy-duty equipment mechanics",
+   "level": "1.3x"
+  },
+  {
+   "noc": "72403",
+   "title": "Railway carmen/women",
+   "level": "1.3x"
+  },
+  {
+   "noc": "72404",
+   "title": "Aircraft mechanics and aircraft inspectors",
+   "level": "1.3x"
+  },
+  {
+   "noc": "72500",
+   "title": "Crane operators",
+   "level": "1.3x"
+  },
+  {
+   "noc": "72602",
+   "title": "Deck officers, water transport",
+   "level": "1.3x"
+  },
+  {
+   "noc": "72603",
+   "title": "Engineer officers, water transport",
+   "level": "1.3x"
+  },
+  {
+   "noc": "73311",
+   "title": "Railway conductors and brakemen/women",
+   "level": "1.3x"
+  },
+  {
+   "noc": "82010",
+   "title": "Supervisors, logging and forestry",
+   "level": "1.3x"
+  },
+  {
+   "noc": "83100",
+   "title": "Underground production and development miners",
+   "level": "1.3x"
+  },
+  {
+   "noc": "83120",
+   "title": "Fishing masters and officers",
+   "level": "1.3x"
+  },
+  {
+   "noc": "92010",
+   "title": "Supervisors, mineral and metal processing",
+   "level": "1.3x"
+  },
+  {
+   "noc": "93102",
+   "title": "Pulping, papermaking and coating control operators",
+   "level": "1.3x"
+  }
+ ]
+}

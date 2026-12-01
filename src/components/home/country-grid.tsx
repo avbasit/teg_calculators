@@ -8,6 +8,7 @@ import type { CalculatorMeta, CalculatorStatus } from "@/lib/calculators/types";
 import {
   AntiguaFlag,
   AustraliaFlag,
+  CanadaFlag,
   CountryMonogram,
   GreeceFlag,
   LatviaFlag,
@@ -36,6 +37,7 @@ const FLAGS: Record<string, React.ComponentType<{ className?: string }>> = {
   malta: MaltaFlag,
   "usa-eb-5": UsaFlag,
   australia: AustraliaFlag,
+  "canada-express-entry": CanadaFlag,
 };
 
 const ALL = "All";
