@@ -130,9 +130,9 @@ export const CALCULATORS: CalculatorMeta[] = [
     programme: "Express Entry",
     shortName: "CA",
     region: "Americas",
-    tags: ["CRS calculator", "Rules from 3 Nov 2026"],
+    tags: ["CRS calculator", "Cost calculator"],
     status: "live",
-    blurb: "Comprehensive Ranking System score for Express Entry permanent residence, with the new Labour Market Integration factor.",
+    blurb: "Express Entry payment schedule, settlement funds and CRS score calculator under the rules effective 3 Nov 2026.",
   },
   {
     slug: "cyprus",

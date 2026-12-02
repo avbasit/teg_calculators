@@ -5,7 +5,7 @@ import { decodeCrsAnswers } from "@/lib/calculators/canada-crs-form";
 
 export const metadata: Metadata = {
   title: "Canada Express Entry",
-  description: "Canada Express Entry Comprehensive Ranking System (CRS) calculator, rules effective 3 November 2026.",
+  description: "Canada Express Entry CRS score and cost calculator, with settlement funds, under the rules effective 3 November 2026.",
 };
 
 /** A link carrying CRS answers (?ms=…&age=…) reopens the page with them. */

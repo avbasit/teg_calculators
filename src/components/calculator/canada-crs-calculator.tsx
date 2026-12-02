@@ -51,6 +51,18 @@ import { CanadaFlag } from "@/components/flags";
 import { AnimatedNumber, Segmented, Switch } from "./controls";
 import { StepCard, useQuoteStamp } from "./shell";
 import { CanadaCrsDocument } from "./canada-crs-document";
+import { CanadaCostPanel } from "./canada-cost-panel";
+import { QuoteDocument } from "./quote-document";
+import {
+  CA_COST_NOTES,
+  CA_MEMBERS,
+  caGovernmentInfo,
+  caNominationInfo,
+  caSettlementInfo,
+  computeCaCostQuote,
+  DEFAULT_CA_COST_INPUT,
+  type CaCostInput,
+} from "@/lib/calculators/canada-cost";
 
 type Scored = Extract<CrsEvaluation, { status: "ok" }>;
 
@@ -490,7 +502,6 @@ function ResultCard({ evaluation, date, onReset }: { evaluation: CrsEvaluation; 
         <button
           type="button"
           onClick={() => window.print()}
-          disabled={e.status === "incomplete"}
           className="flex h-11 items-center justify-center gap-2 rounded-xl bg-brand-night text-sm font-bold text-white transition hover:bg-brand disabled:cursor-not-allowed disabled:opacity-40"
         >
           <Printer className="size-4" /> Print / Save as PDF
@@ -569,16 +580,6 @@ function SectionSummary({ evaluation }: { evaluation: CrsEvaluation }) {
       <p className="mt-3 text-[11px] leading-relaxed text-muted">
         High-wage occupation list dated {HIGH_WAGE_LIST.effective} ({HIGH_WAGE_LIST.occupations.length} NOCs, wage data {HIGH_WAGE_LIST.dataYears}).
       </p>
-    </section>
-  );
-}
-
-function PhaseTwoCard() {
-  return (
-    <section className="rounded-2xl border border-dashed border-line bg-white/60 p-5">
-      <p className="font-display text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">Phase 2</p>
-      <h2 className="mt-1 text-sm font-bold text-ink">Cost calculator</h2>
-      <p className="mt-1 text-xs leading-relaxed text-muted">Government fees and the TEG payment schedule for Express Entry will be added here.</p>
     </section>
   );
 }
@@ -671,6 +672,11 @@ const reveal = { initial: { opacity: 0, y: 16 }, animate: { opacity: 1, y: 0 }, 
 export function CanadaCrsCalculator({ initial = DEFAULT_CRS_ANSWERS }: { initial?: CrsAnswers }) {
   const [answers, setAnswers] = useState<CrsAnswers>(initial);
   const [clientName, setClientName] = useState("");
+  const [cost, setCost] = useState<CaCostInput>(DEFAULT_CA_COST_INPUT);
+  const quote = useMemo(() => computeCaCostQuote(cost), [cost]);
+  const govInfo = useMemo(() => caGovernmentInfo(cost), [cost]);
+  const fundsInfo = useMemo(() => caSettlementInfo(cost), [cost]);
+  const nominationInfo = useMemo(() => caNominationInfo(cost), [cost]);
   const stamp = useQuoteStamp("CA");
   const evaluation = useMemo(() => evaluateCrs(answers), [answers]);
   const v = visibility(answers);
@@ -690,6 +696,7 @@ export function CanadaCrsCalculator({ initial = DEFAULT_CRS_ANSWERS }: { initial
   }, [answers]);
 
   const age = parseAge(a.age);
+  const costPanel = <CanadaCostPanel input={cost} onChange={setCost} quote={quote} info={govInfo} funds={fundsInfo} />;
 
   return (
     <>
@@ -711,7 +718,7 @@ export function CanadaCrsCalculator({ initial = DEFAULT_CRS_ANSWERS }: { initial
               </motion.div>
               <div className="flex-1">
                 <h1 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">Canada</h1>
-                <p className="text-sm text-muted">Express Entry · Comprehensive Ranking System (CRS) calculator · Rules effective {CRS_RULES_EFFECTIVE}</p>
+                <p className="text-sm text-muted">Express Entry · CRS & cost calculator · Rules effective {CRS_RULES_EFFECTIVE}</p>
               </div>
               <a
                 href={CRS_LINKS.calculator}
@@ -1018,29 +1025,42 @@ export function CanadaCrsCalculator({ initial = DEFAULT_CRS_ANSWERS }: { initial
 
             <ResultCard evaluation={evaluation} date={stamp.date} onReset={() => {
               setAnswers(DEFAULT_CRS_ANSWERS);
+              setCost(DEFAULT_CA_COST_INPUT);
               setClientName("");
             }} />
 
             {/* Mobile: the sidebar drops below the result card */}
             <div className="space-y-6 lg:hidden">
+              {costPanel}
               <SectionSummary evaluation={evaluation} />
-              <PhaseTwoCard />
             </div>
 
             <Explainer />
           </div>
 
-          <aside className="hidden lg:block">
-            <div className="sticky top-20 space-y-6">
-              <SectionSummary evaluation={evaluation} />
-              <PhaseTwoCard />
-            </div>
+          <aside className="hidden space-y-6 lg:block">
+            {costPanel}
+            <SectionSummary evaluation={evaluation} />
           </aside>
         </div>
       </div>
 
-      {/* Print: CRS assessment */}
-      {ok && <CanadaCrsDocument answers={answers} evaluation={ok} clientName={clientName} reference={stamp.reference} date={stamp.date} />}
+      {/* Print: CRS assessment (once the profile is scored), then the payment schedule on a new page */}
+      {ok && <CanadaCrsDocument answers={answers} evaluation={ok} clientName={clientName} reference={`${stamp.reference}-P`} date={stamp.date} />}
+      <div className={ok ? "print:break-before-page" : undefined}>
+        <QuoteDocument
+          title="Payment Schedule — Canada Express Entry"
+          programLabel="Express Entry — Permanent Residence"
+          clientName={clientName}
+          date={stamp.date}
+          reference={stamp.reference}
+          family={CA_MEMBERS.filter((m) => cost.family[m.key] > 0).map((m) => ({ label: m.label, count: cost.family[m.key] }))}
+          quote={quote}
+          notes={CA_COST_NOTES}
+          info={[nominationInfo, govInfo, fundsInfo]}
+          totalLabel="Total TEG professional fee"
+        />
+      </div>
     </>
   );
 }
