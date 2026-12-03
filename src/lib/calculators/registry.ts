@@ -287,9 +287,9 @@ export const CALCULATORS: CalculatorMeta[] = [
     country: "Portugal",
     shortName: "PT",
     region: "Europe",
-    tags: ["D2 Visa", "D7 Visa", "D8 Visa"],
+    tags: ["Golden Visa", "D2 Visa", "D7 Visa", "D8 Visa"],
     status: "live",
-    blurb: "Right to live and work in Portugal with visa-free Schengen travel.",
+    blurb: "Golden Visa through a fund, donation or job creation, plus D2, D7 and D8 residence visas, with visa-free Schengen travel.",
   },
   {
     slug: "singapore",
