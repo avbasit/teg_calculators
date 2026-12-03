@@ -34,6 +34,7 @@ export function AntiguaCalculator() {
   return (
     <CalculatorPage
       code="ANT"
+      fileCode={{ country: "AG", programme: "CBI" }}
       title="Antigua & Barbuda"
       subtitle="Citizenship by Investment · Payment schedule calculator"
       flag={<AntiguaFlag className="h-14 w-[84px]" />}

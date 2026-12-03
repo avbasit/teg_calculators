@@ -38,6 +38,7 @@ export function GreeceCalculator() {
   return (
     <CalculatorPage
       code="GR"
+      fileCode={{ country: "GR", programme: "GV" }}
       title="Greece"
       subtitle="Golden Visa · Payment schedule calculator"
       flag={<GreeceFlag className="h-14 w-[84px]" />}

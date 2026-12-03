@@ -34,6 +34,7 @@ import { AnimatedNumber, Switch } from "./controls";
 import { StepCard, useQuoteStamp } from "./shell";
 import { AustraliaPointsDocument } from "./australia-points-document";
 import { AustraliaCostPanel } from "./australia-cost-panel";
+import { quoteFileName, usePrintFileName } from "./print-name";
 import { QuoteDocument } from "./quote-document";
 import {
   AU_COST_NOTES,
@@ -516,6 +517,7 @@ export function AustraliaCalculator({ initial = DEFAULT_AU_INPUT }: { initial?: 
   const quote = useMemo(() => computeAuCostQuote(cost), [cost]);
   const govInfo = useMemo(() => auGovernmentInfo(cost), [cost]);
   const stamp = useQuoteStamp("AU");
+  usePrintFileName(quoteFileName("AU", "GSM", clientName, stamp.reference));
   const result = useMemo(() => computeAuPoints(input), [input]);
   const set = <K extends keyof AuInput>(k: K, v: AuInput[K]) => setInput((s) => ({ ...s, [k]: v }));
   const score = (key: string) => result.factors.find((f) => f.key === key)?.points ?? 0;

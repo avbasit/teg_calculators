@@ -84,6 +84,7 @@ export function PortugalGvCalculator({ programme }: { programme: React.ReactNode
   return (
     <CalculatorPage
       code="PTGV"
+      fileCode={{ country: "PT", programme: "GV" }}
       title="Portugal"
       subtitle={`Golden Visa · ${option.short} · Payment schedule calculator`}
       flag={<PortugalFlag className="h-14 w-[84px]" />}

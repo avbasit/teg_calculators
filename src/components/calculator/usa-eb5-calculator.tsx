@@ -37,6 +37,7 @@ export function UsaEb5Calculator() {
   return (
     <CalculatorPage
       code="US"
+      fileCode={{ country: "US", programme: "EB5" }}
       title="United States"
       subtitle="EB-5 Immigrant Investor Program · Payment schedule calculator"
       flag={<UsaFlag className="h-14 w-[84px]" />}

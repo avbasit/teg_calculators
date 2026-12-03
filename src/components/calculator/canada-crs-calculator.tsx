@@ -52,6 +52,7 @@ import { AnimatedNumber, Segmented, Switch } from "./controls";
 import { StepCard, useQuoteStamp } from "./shell";
 import { CanadaCrsDocument } from "./canada-crs-document";
 import { CanadaCostPanel } from "./canada-cost-panel";
+import { quoteFileName, usePrintFileName } from "./print-name";
 import { QuoteDocument } from "./quote-document";
 import {
   CA_COST_NOTES,
@@ -678,6 +679,7 @@ export function CanadaCrsCalculator({ initial = DEFAULT_CRS_ANSWERS }: { initial
   const fundsInfo = useMemo(() => caSettlementInfo(cost), [cost]);
   const nominationInfo = useMemo(() => caNominationInfo(cost), [cost]);
   const stamp = useQuoteStamp("CA");
+  usePrintFileName(quoteFileName("CA", "EE", clientName, stamp.reference));
   const evaluation = useMemo(() => evaluateCrs(answers), [answers]);
   const v = visibility(answers);
   const a = answers;

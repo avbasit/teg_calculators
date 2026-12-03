@@ -46,6 +46,7 @@ export function UkIfvCalculator({ programme }: { programme: React.ReactNode }) {
   return (
     <CalculatorPage
       code="UK"
+      fileCode={{ country: "UK", programme: "IFV" }}
       title="United Kingdom"
       subtitle="Innovator Founder Visa · Payment schedule calculator"
       flag={<UkFlag className="h-14 w-[84px]" />}

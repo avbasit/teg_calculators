@@ -32,6 +32,7 @@ export function SknCalculator() {
   return (
     <CalculatorPage
       code="SKN"
+      fileCode={{ country: "SKN", programme: "CBI" }}
       title="St. Kitts & Nevis"
       subtitle="Citizenship by Investment · Payment schedule calculator"
       flag={<SknFlag className="h-14 w-[84px]" />}

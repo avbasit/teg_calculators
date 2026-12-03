@@ -153,6 +153,7 @@ export function MaltaCalculator() {
   return (
     <CalculatorPage
       code="MT"
+      fileCode={{ country: "MT", programme: "MPRP" }}
       title="Malta"
       subtitle={`Permanent Residence Programme (MPRP) · License No. ${MT_LICENSE} · Payment schedule calculator`}
       flag={<MaltaFlag className="h-14 w-[84px]" />}

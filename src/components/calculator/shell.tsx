@@ -8,6 +8,7 @@ import { stageLetter, type InfoSection, type Quote } from "@/lib/calculators/typ
 import { money } from "@/lib/format";
 import { AnimatedNumber, MoneyInput, Segmented, type FeeField } from "./controls";
 import { StageCard } from "./breakdown";
+import { quoteFileName, usePrintFileName } from "./print-name";
 import { QuoteDocument } from "./quote-document";
 
 /* ---------- Quote date & reference (created in the browser, never during prerender) ---------- */
@@ -123,6 +124,8 @@ export function InfoBox({ id, children }: { id: string; children: React.ReactNod
 export interface CalculatorPageProps {
   /** Short code used in the quote reference, e.g. "SKN". */
   code: string;
+  /** Country and programme initials for the PDF file name: "SKN - CBI - Client - Reference". */
+  fileCode: { country: string; programme: string };
   /** Breadcrumb + heading, e.g. "St. Kitts & Nevis". */
   title: string;
   subtitle: string;
@@ -191,6 +194,7 @@ export function CalculatorPage(p: CalculatorPageProps) {
   const [clientName, setClientName] = useState("");
   const [copied, setCopied] = useState(false);
   const stamp = useQuoteStamp(p.code);
+  usePrintFileName(quoteFileName(p.fileCode.country, p.fileCode.programme, clientName, stamp.reference));
   const { quote } = p;
   const fmt = (n: number) => money(n, quote.currency);
   const letters = quote.stages.map((_, i) => stageLetter(i));

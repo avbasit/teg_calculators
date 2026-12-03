@@ -39,6 +39,7 @@ export function PortugalVisaCalculator({ programme }: { programme: React.ReactNo
   return (
     <CalculatorPage
       code="PT"
+      fileCode={{ country: "PT", programme: input.visa }}
       title="Portugal"
       subtitle={`${visa.short} · Payment schedule calculator`}
       flag={<PortugalFlag className="h-14 w-[84px]" />}

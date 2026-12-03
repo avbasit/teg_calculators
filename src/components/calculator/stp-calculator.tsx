@@ -30,6 +30,7 @@ export function StpCalculator() {
   return (
     <CalculatorPage
       code="STP"
+      fileCode={{ country: "ST", programme: "CBI" }}
       title="São Tomé and Príncipe"
       subtitle="Citizenship by Investment · Payment schedule calculator"
       flag={<StpFlag className="h-14 w-[84px]" />}

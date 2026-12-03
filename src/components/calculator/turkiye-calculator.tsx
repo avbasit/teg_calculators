@@ -38,6 +38,7 @@ export function TurkiyeCalculator() {
   return (
     <CalculatorPage
       code="TR"
+      fileCode={{ country: "TR", programme: "CBI" }}
       title="Türkiye"
       subtitle="Citizenship by Investment · Payment schedule calculator"
       flag={<TurkiyeFlag className="h-14 w-[84px]" />}

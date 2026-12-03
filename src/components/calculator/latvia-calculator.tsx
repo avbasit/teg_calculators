@@ -35,6 +35,7 @@ export function LatviaCalculator() {
   return (
     <CalculatorPage
       code="LV"
+      fileCode={{ country: "LV", programme: "GV" }}
       title="Latvia"
       subtitle="Residence by Investment (Golden Visa) · Payment schedule calculator"
       flag={<LatviaFlag className="h-14 w-[84px]" />}

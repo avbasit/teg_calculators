@@ -31,6 +31,7 @@ export function VanuatuCalculator() {
   return (
     <CalculatorPage
       code="VU"
+      fileCode={{ country: "VU", programme: "DSP" }}
       title="Vanuatu"
       subtitle="Citizenship by Investment · Payment schedule calculator"
       flag={<VanuatuFlag className="h-14 w-[84px]" />}

@@ -44,6 +44,7 @@ export function SpainDnvCalculator({ programme }: { programme: React.ReactNode }
   return (
     <CalculatorPage
       code="ES"
+      fileCode={{ country: "ES", programme: "DNV" }}
       title="Spain"
       subtitle="Digital Nomad Visa · Payment schedule calculator"
       flag={<SpainFlag className="h-14 w-[84px]" />}
