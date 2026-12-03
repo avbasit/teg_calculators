@@ -44,11 +44,15 @@ describe("Portugal Golden Visa (Portugal GV - Cost Calculator (All options).xlsx
     ]);
   });
 
-  it("subscription fee follows the investment and percentage, with minimums", () => {
+  it("subscription fee follows the investment and percentage, standard 1.5%, can be 0", () => {
     const fee = (p: Partial<PtGvInput>) => computePtGvQuote(input(p)).stages[1].lines.find((l) => l.id === "subscription")!;
     expect(fee({ fundInvestment: 600000 }).total).toBe(9000);
     expect(fee({ subscriptionPct: 2 }).total).toBe(10000);
-    expect(fee({ fundInvestment: 100000, subscriptionPct: 1 }).total).toBe(7500); // both lifted to the minimums
+    expect(fee({ fundInvestment: 100000, subscriptionPct: 1 }).total).toBe(5000); // investment lifted to €500,000
+    expect(fee({}).total).toBe(7500);
+    const waived = computePtGvQuote(input({ subscriptionPct: 0 }));
+    expect(waived.stages[1].lines.some((l) => l.id === "subscription")).toBe(false);
+    expect(waived.total).toBe(542736 - 7500);
     expect(fee({ subscriptionPct: 1.75 }).detail).toBe("1.75% of the investment");
   });
 

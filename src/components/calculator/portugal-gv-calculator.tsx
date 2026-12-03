@@ -132,11 +132,10 @@ export function PortugalGvCalculator({ programme }: { programme: React.ReactNode
               <div>
                 <PercentInput
                   label="Subscription fee"
-                  hint={`Minimum ${R.subscriptionPct}% · ${eur(used.subscriptionFee)} on ${eur(used.investment)}`}
+                  hint={`Standard ${R.subscriptionPct}% · ${eur(used.subscriptionFee)} on ${eur(used.investment)}`}
                   value={input.subscriptionPct}
                   onChange={(v) => set("subscriptionPct", v)}
                 />
-                {input.subscriptionPct < R.subscriptionPct && <Warning>Below the {R.subscriptionPct}% minimum — the quote uses {R.subscriptionPct}%.</Warning>}
               </div>
             </div>
           )}

@@ -16,7 +16,7 @@ export const PT_GV_OPTIONS: Record<PtGvOption, { short: string; name: string; su
     name: "Investment fund subscription",
     sub: "From €500,000 in a qualifying fund",
     description:
-      "Subscription of units in a qualifying Portuguese investment fund, from €500,000. A subscription fee of 1.5% of the investment applies (editable, minimum 1.5%).",
+      "Subscription of units in a qualifying Portuguese investment fund, from €500,000. A subscription fee of 1.5% of the investment applies as standard (editable, down to 0%).",
     investmentLabel: "Investment fund subscription",
   },
   donation: {
@@ -38,7 +38,7 @@ export const PT_GV_OPTIONS: Record<PtGvOption, { short: string; name: string; su
 export const PT_GV_RATES = {
   /** Funds C8 — minimum investment */
   fundMinimum: 500_000,
-  /** Funds C10 — standard 1.5% (€7,500), editable with a minimum of 1.5% */
+  /** Funds C10 — standard 1.5% (€7,500); editable, and may be waived (0%) */
   subscriptionPct: 1.5,
   /** Donation C8 — "editable to only 2 options" */
   donations: [250_000, 200_000] as const,
@@ -79,7 +79,7 @@ export interface PtGvInput {
   family: PtGvFamily;
   /** Funds only — at least €500,000. */
   fundInvestment: number;
-  /** Funds only — % of the investment, at least 1.5. */
+  /** Funds only — % of the investment; 1.5 as standard, 0 to waive. */
   subscriptionPct: number;
   donation: PtGvDonation;
   /** Full fees, each paid 50 / 50. */
@@ -108,7 +108,7 @@ export function ptGvInvestment(input: PtGvInput): { investment: number; subscrip
   switch (input.option) {
     case "funds": {
       const investment = Math.max(PT_GV_RATES.fundMinimum, input.fundInvestment);
-      const subscriptionPct = Math.max(PT_GV_RATES.subscriptionPct, input.subscriptionPct);
+      const subscriptionPct = Math.max(0, input.subscriptionPct);
       return { investment, subscriptionPct, subscriptionFee: cents((investment * subscriptionPct) / 100) };
     }
     case "donation":
@@ -224,6 +224,7 @@ export const PT_GV_NOTES = [
   "Lawyer fee: half paid in advance and half before submission of the residence permit application.",
   "TEG professional fee: half paid in advance and half after approval of the residence permit application.",
   "The bank account fee (estimated at €10 a month over 6 years) and the bank declaration document are paid directly to the bank.",
+  "Minimum stay requirement is 7 days a year and PR can be applied after 5 years if eligible.",
   "Projected returns are indicative, information only and not part of the total.",
   "The client is responsible for the exchange rate difference.",
   "This quotation is valid for 30 days from the date of quotation.",
