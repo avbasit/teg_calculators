@@ -6,7 +6,8 @@ import { usePathname } from "next/navigation";
 import { motion, useScroll, useTransform } from "motion/react";
 import { ExternalLink } from "lucide-react";
 
-export function SiteHeader() {
+/** `account` is the signed-in user and sign-out (a server component, rendered by the layout). */
+export function SiteHeader({ account }: { account?: React.ReactNode }) {
   const pathname = usePathname();
   const { scrollY } = useScroll();
   const shadow = useTransform(scrollY, [0, 40], ["0 0 0 rgb(13 26 60 / 0)", "0 8px 24px -16px rgb(13 26 60 / 0.35)"]);
@@ -51,6 +52,7 @@ export function SiteHeader() {
           >
             tegconsultancy.com <ExternalLink className="size-3.5" />
           </a>
+          {account}
         </nav>
       </div>
     </motion.header>

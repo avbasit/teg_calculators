@@ -21,6 +21,28 @@ npm test         # pricing engine vs. Excel formulas
 npm run build && npm start   # production mode
 ```
 
+## Sign-in (TEG CRM administrators)
+
+Every page needs a signed-in **CRM administrator** (role `super_admin` or `administrator`, status active). Users sign in with their TEG CRM username and password; there are no separate calculator accounts.
+
+- The calculators **only read** the CRM database (`users` and `roles`). They never write to it: no CRM sessions, failed-login counters or audit entries are created.
+- The session is a signed, httpOnly cookie (`teg_calc_session`) that lasts 12 hours. Every 10 minutes `src/proxy.ts` checks the user again, so pausing, archiving, demoting or a password change in the CRM signs them out here.
+- Users still on a temporary CRM password (invited / must change password) are asked to set their password in the CRM first. Accounts locked in the CRM can't sign in until the lock ends.
+- Failed attempts are limited to 5 per username and address in 15 minutes, per server instance.
+
+Code: `src/lib/auth/`, `src/app/login/`, `src/proxy.ts`, `src/components/account-menu.tsx`.
+
+### Environment variables
+
+Add to `.env.local` (git-ignored) and to the hosting environment:
+
+| Variable | Value |
+| --- | --- |
+| `DATABASE_URL` | The CRM's own Neon connection string (`teg_crm_database`) — the same value as `DATABASE_URL` in `teg_crm_api/.env` and the CRM's Vercel project. |
+| `AUTH_SECRET` | 32+ random characters, e.g. `node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"`. Changing it signs everyone out. |
+
+The CRM's tables are used only to check who the user is; the calculators run `SELECT` queries on `users` and `roles` and nothing else.
+
 ## Layout
 
 | Path | What it is |

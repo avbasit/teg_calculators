@@ -1,5 +1,7 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { Open_Sans, Roboto } from "next/font/google";
+import { AccountMenu } from "@/components/account-menu";
 import { MotionProvider } from "@/components/motion-provider";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -19,7 +21,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={`${openSans.variable} ${roboto.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
         <MotionProvider>
-          <SiteHeader />
+          <SiteHeader
+            account={
+              <Suspense fallback={null}>
+                <AccountMenu />
+              </Suspense>
+            }
+          />
           <main className="flex-1">{children}</main>
           <SiteFooter />
         </MotionProvider>
