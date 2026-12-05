@@ -425,9 +425,9 @@ export const CALCULATORS: CalculatorMeta[] = [
     country: "United Arab Emirates",
     shortName: "AE",
     region: "Middle East & Africa",
-    tags: [],
-    status: "soon",
-    blurb: "Accounting and financial services in the United Arab Emirates. Pricing calculator coming soon.",
+    tags: ["Bookkeeping", "VAT & CT", "Audit", "TRC", "AML"],
+    status: "live",
+    blurb: "Quotation for accounting, bookkeeping, VAT, corporate tax, audit, TRC and AML services. Pick services, edit prices, 5% VAT added.",
   },
 ];
 

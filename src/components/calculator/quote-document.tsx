@@ -21,6 +21,7 @@ export function QuoteDocument({
   notes,
   info,
   totalLabel,
+  planHeading = "Investment plan",
 }: {
   title: string;
   programLabel: string;
@@ -32,6 +33,7 @@ export function QuoteDocument({
   notes: string[];
   info?: InfoSection | InfoSection[];
   totalLabel: string;
+  planHeading?: string;
 }) {
   const fmt = (n: number) => money(n, quote.currency);
   const letters = quote.stages.map((_, i) => stageLetter(i));
@@ -44,26 +46,28 @@ export function QuoteDocument({
         <div>
           <p className="font-bold uppercase tracking-wider text-muted">Prepared for</p>
           <p className="mt-1 text-sm font-bold text-ink">{clientName || "—"}</p>
-          <p className="mt-3 font-bold uppercase tracking-wider text-muted">Investment plan</p>
+          <p className="mt-3 font-bold uppercase tracking-wider text-muted">{planHeading}</p>
           <p className="mt-1 text-sm font-bold text-ink">{programLabel}</p>
         </div>
-        <div>
-          <p className="font-bold uppercase tracking-wider text-muted">Family composition</p>
-          <table className="mt-1 w-full">
-            <tbody>
-              {family.map((f) => (
-                <tr key={f.label}>
-                  <td className="py-0.5">{f.label}</td>
-                  <td className="py-0.5 text-right font-semibold">{f.count}</td>
+        {family.length > 0 && (
+          <div>
+            <p className="font-bold uppercase tracking-wider text-muted">Family composition</p>
+            <table className="mt-1 w-full">
+              <tbody>
+                {family.map((f) => (
+                  <tr key={f.label}>
+                    <td className="py-0.5">{f.label}</td>
+                    <td className="py-0.5 text-right font-semibold">{f.count}</td>
+                  </tr>
+                ))}
+                <tr className="border-t border-line font-bold">
+                  <td className="pt-1">Total persons</td>
+                  <td className="pt-1 text-right">{quote.familySize}</td>
                 </tr>
-              ))}
-              <tr className="border-t border-line font-bold">
-                <td className="pt-1">Total persons</td>
-                <td className="pt-1 text-right">{quote.familySize}</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+              </tbody>
+            </table>
+          </div>
+        )}
       </section>
 
       {quote.stages.map((s, i) => (

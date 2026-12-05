@@ -244,3 +244,14 @@ export function CanadaFlag({ className }: { className?: string }) {
     </svg>
   );
 }
+
+export function UaeFlag({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 12 6" className={className} role="img" aria-label="Flag of the United Arab Emirates">
+      <rect width="12" height="2" fill="#00732F" />
+      <rect y="2" width="12" height="2" fill="#fff" />
+      <rect y="4" width="12" height="2" fill="#000" />
+      <rect width="3" height="6" fill="#FF0000" />
+    </svg>
+  );
+}

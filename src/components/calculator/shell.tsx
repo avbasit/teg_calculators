@@ -139,11 +139,14 @@ export interface CalculatorPageProps {
   notes: string[];
   documentTitle: string;
   planLabel: string;
+  /** Heading for planLabel on the printed quote (default "Investment plan"). */
+  planHeading?: string;
+  /** Family members; leave empty for services quotes (the family block is then left out). */
   family: { label: string; count: number }[];
   onReset: () => void;
   /**
    * TEG professional fee — REQUIRED for every calculator so it can always be
-   * edited. A field whose `id` matches a quote line is also editable inline in
+   * edited (pass [] only when every fee is already edited in the page's own cards). A field whose `id` matches a quote line is also editable inline in
    * the breakdown (fees split across stages, e.g. 50 / 50, are edited here only).
    */
   tegFee: FeeField[];
@@ -201,6 +204,7 @@ export function CalculatorPage(p: CalculatorPageProps) {
   const totalTitle = `${p.totalLabel} (${letters.join(" + ")})`;
   const feeGroups = [{ title: "TEG professional fee", fields: p.tegFee }, ...(p.otherFees ?? [])];
   const feeMap = Object.fromEntries(feeGroups.flatMap((g) => g.fields).map((f) => [f.id, f]));
+  const hasFeeFields = feeGroups.some((g) => g.fields.length > 0);
   const feesStep = Children.toArray(p.children).length + 2;
   const editableInBreakdown = quote.stages.some((s) => s.lines.some((l) => l.id in feeMap));
 
@@ -208,7 +212,7 @@ export function CalculatorPage(p: CalculatorPageProps) {
     const text = [
       `${p.title} — ${p.planLabel}`,
       ...(clientName ? [`Client: ${clientName}`] : []),
-      `Family: ${p.family.map((f) => `${f.count} × ${f.label}`).join(", ")}`,
+      ...(p.family.length ? [`Family: ${p.family.map((f) => `${f.count} × ${f.label}`).join(", ")}`] : []),
       "",
       ...quote.stages.flatMap((s, i) => [
         `${letters[i]}. ${s.title.toUpperCase()}`,
@@ -297,7 +301,7 @@ export function CalculatorPage(p: CalculatorPageProps) {
 
             {p.children}
 
-            <FeesCard step={feesStep} currency={quote.currency} groups={feeGroups} editableInBreakdown={editableInBreakdown} />
+            {hasFeeFields && <FeesCard step={feesStep} currency={quote.currency} groups={feeGroups} editableInBreakdown={editableInBreakdown} />}
 
             <div className="pt-4">
               <p className="font-display text-xs font-medium uppercase tracking-[0.2em] text-royal">Payment schedule</p>
@@ -438,6 +442,7 @@ export function CalculatorPage(p: CalculatorPageProps) {
       <QuoteDocument
         title={p.documentTitle}
         programLabel={p.planLabel}
+        planHeading={p.planHeading}
         clientName={clientName}
         date={stamp.date}
         reference={stamp.reference}
