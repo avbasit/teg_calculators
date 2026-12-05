@@ -38,7 +38,7 @@ export interface InfoSection {
   rows: { label: string; value: string }[];
 }
 
-export type CalculatorCategory = "citizenship" | "residency";
+export type CalculatorCategory = "citizenship" | "residency" | "business-formation" | "accounting";
 export type CalculatorStatus = "live" | "soon" | "paused" | "discontinued";
 export type CalculatorRegion = "Caribbean" | "Europe" | "Americas" | "Asia-Pacific" | "Middle East & Africa";
 

@@ -365,6 +365,70 @@ export const CALCULATORS: CalculatorMeta[] = [
     status: "soon",
     blurb: "Treaty investor visa; most successful applicants are approved within 6–8 months.",
   },
+
+  /* ---------------- Business Formation Services ---------------- */
+  {
+    slug: "uae-business-formation",
+    category: "business-formation",
+    country: "United Arab Emirates",
+    shortName: "AE",
+    region: "Middle East & Africa",
+    tags: [],
+    status: "soon",
+    blurb: "Company formation in the United Arab Emirates. Pricing calculator coming soon.",
+  },
+  {
+    slug: "united-kingdom-business-formation",
+    category: "business-formation",
+    country: "United Kingdom",
+    shortName: "GB",
+    region: "Europe",
+    tags: [],
+    status: "soon",
+    blurb: "Company formation in the United Kingdom. Pricing calculator coming soon.",
+  },
+  {
+    slug: "canada-business-formation",
+    category: "business-formation",
+    country: "Canada",
+    shortName: "CA",
+    region: "Americas",
+    tags: [],
+    status: "soon",
+    blurb: "Company formation in Canada. Pricing calculator coming soon.",
+  },
+  {
+    slug: "usa-business-formation",
+    category: "business-formation",
+    country: "United States",
+    shortName: "US",
+    region: "Americas",
+    tags: [],
+    status: "soon",
+    blurb: "Company formation in the United States. Pricing calculator coming soon.",
+  },
+  {
+    slug: "portugal-business-formation",
+    category: "business-formation",
+    country: "Portugal",
+    shortName: "PT",
+    region: "Europe",
+    tags: [],
+    status: "soon",
+    blurb: "Company formation in Portugal. Pricing calculator coming soon.",
+  },
+
+  /* ---------------- Accounting & Financial Services ---------------- */
+  {
+    slug: "uae-accounting",
+    category: "accounting",
+    country: "United Arab Emirates",
+    shortName: "AE",
+    region: "Middle East & Africa",
+    tags: [],
+    status: "soon",
+    blurb: "Accounting and financial services in the United Arab Emirates. Pricing calculator coming soon.",
+  },
 ];
 
 const STATUS_ORDER = { live: 0, soon: 1, paused: 2, discontinued: 3 } as const;

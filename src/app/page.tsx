@@ -19,6 +19,8 @@ export default function Home() {
   const soon = CALCULATORS.filter((c) => c.status === "soon").length;
   const citizenship = calculatorsFor("citizenship");
   const residency = calculatorsFor("residency");
+  const businessFormation = calculatorsFor("business-formation");
+  const accounting = calculatorsFor("accounting");
 
   return (
     <>
@@ -39,6 +41,24 @@ export default function Home() {
           text={`${residency.length} programmes from TEG's residence portfolio. Filter by region; calculators go live as their pricing workbooks are added.`}
         />
         <CountryGrid id="residency" items={residency} filterable />
+      </section>
+
+      <section id="business-formation" className="mx-auto max-w-7xl scroll-mt-20 px-4 pt-20 sm:px-6 lg:px-8">
+        <SectionHeading
+          eyebrow="Corporate services"
+          title="Business Formation Services"
+          text="Company formation in TEG's key jurisdictions. Calculators go live as their pricing is added."
+        />
+        <CountryGrid id="business-formation" items={businessFormation} />
+      </section>
+
+      <section id="accounting" className="mx-auto max-w-7xl scroll-mt-20 px-4 pt-20 sm:px-6 lg:px-8">
+        <SectionHeading
+          eyebrow="Corporate services"
+          title="Accounting & Financial Services"
+          text="Accounting and financial services. Calculators go live as their pricing is added."
+        />
+        <CountryGrid id="accounting" items={accounting} />
       </section>
     </>
   );
